@@ -1,0 +1,12 @@
+name: Test guide access
+on:
+  push:
+    branches: [guide-test]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          node -e "fetch('https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/bis-gear').then(async r=>{let s=await r.text();console.log('::notice::HTTP '+r.status+' bytes '+s.length+' Eaglehorn '+s.includes('Eaglehorn')+' item '+s.includes('13023')+' BBCode '+s.includes('[item'));if(!r.ok||!s.includes('13023')) process.exitCode=1})"
