@@ -15,7 +15,8 @@ async function main(){
  const refs=quick?[]:await require('./references.cjs')(group,process.env.REVISION||old.commit);const code=fs.readFileSync('optimize.txt','utf8').replace('SEED_ROWS',()=>JSON.stringify(require('./seeds.json').concat(refs))).replace('ITEM_ROWS',()=>JSON.stringify(require('./pool.json'))).replace('PHASE_IDS',JSON.stringify(require('./phase.json'))).replace('QUICK',String(quick))
  h=h.slice(0,h.lastIndexOf('render()'))+code+h.slice(h.lastIndexOf('render()')+8)
  h=h.replace('[8,100,16,...byteVar(747)]','[8,...byteVar(window.trials),16,...byteVar(747)]').replace('if(!role)rotationFor(cfg,ids);else cfg.apl=engine.pr[idx][3]',"if(!role)rotationFor(cfg,ids);else cfg.apl=engine.pr[idx][3];if(override?.aplr)cfg.apl=engine.rot[override.aplr]||engine.pr[+override.aplr][3]").replace('Math.min(2,pending15.size)','Math.min(4,pending15.size)')
- if(!h.includes('byteVar(window.trials)'))throw Error('Simulation inputs changed')
+  if(!h.includes('if(override?.aplr)'))h=h.replace('const {code,apl}=cfg','if(override?.aplr)cfg.apl=engine.rot[override.aplr]||engine.pr[+override.aplr][3]; const {code,apl}=cfg')
+ if(!h.includes('if(override?.aplr)')||!h.includes('byteVar(window.trials)'))throw Error('Simulation inputs changed')
  fs.writeFileSync('test.html',h)
  const b=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true})
  try{
@@ -36,4 +37,5 @@ async function main(){
  }finally{await b.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1})
+
 

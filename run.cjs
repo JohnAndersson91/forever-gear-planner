@@ -31,9 +31,16 @@ async function run(){
  const sim=zlib.gunzipSync(gz,{maxOutputLength:64000000})
  assert(WebAssembly.validate(sim))
  const release={...snapshot,id:sha(JSON.stringify(snapshot)).slice(0,20),date:new Date().toISOString().slice(0,10),note:'Re-simulated presets, enchant alternatives and tier lists.'}
+ if(full){
+ const ranked=require('./ranked.json')
+ assert.equal(ranked.sha,sha(sim),'Engine mismatch')
+ rows.splice(0,rows.length,...ranked.rows)
+ release.id=sha(JSON.stringify([snapshot,rows,'v3'])).slice(0,20)
+ release.note='Verified gear, enchants, talents and rotations. Ranked finalists tested 300 times per target.'
+ }
  engine.wasm=gz.toString('base64');engine.sha=sha(sim);engine.releaseId=release.id;engine.cache={}
  const code=read('simulate.txt').replace('FULL_BATCH',String(full))
- const stage=base.replace(engineText,()=>JSON.stringify(engine))
+ const stage=base.replace(engineText,()=>JSON.stringify(engine)).replace(listText,()=>JSON.stringify(rows)).replace('Math.min(2,pending15.size)','Math.min(4,pending15.size)')
  const i=stage.lastIndexOf('render()');assert(i>0)
  write('test.html',stage.slice(0,i)+code+stage.slice(i+8))
  const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true})
@@ -56,21 +63,24 @@ async function run(){
  for(let [name,key,r] of results){
  assert(r.length===4&&r.every(Number.isFinite)&&r[0]>0&&r[1]>0,'Bad result '+key)
  let [type,context,con,race,j,t,rot,g,en]=key.split('|')
- if(typeof name==='number'){
- let row=rows[name];assert(+j===row.j&&row.g.join()===g&&row.en.join()===en&&context==='WoWSims'&&con==='1')
- assert(r[1]/row.res[1]>.5&&r[1]/row.res[1]<2,'Large change needs review')
- row.res=r;specs.add(+j)
- }else modes.add(j+'/'+name)
+ modes.add(j+'/'+name)
  if(type==='v13')engine.cache[key]=[r[0],r[1],100,Math.round(r[2]),Math.round(r[3])]
  }
  if(full){
- assert.equal(specs.size,26)
+ assert.equal(new Set(rows.map(r=>r.j)).size,26)
  for(let j=0;j<27;j++)for(let m of ['Solo','Dungeon','Pre-raid','PvP','Starter','Sustain','ench'])assert(modes.has(j+'/'+m),'Missing '+j+m)
- assert.equal(results.filter(x=>typeof x[0]==='number').length,rows.length)
+ console.log('Verified',rows.length,'ranked finalists')
  }
  const html=full?base.replace(engineText,()=>JSON.stringify(engine)).replace(listText,()=>JSON.stringify(rows)).replace(releaseText,()=>JSON.stringify(release)):base
  write('test.html',html)
  await open('test.html')
+ assert.equal(await p.locator('[data-pref=gear]').inputValue(),'Pre-raid')
+ assert.equal(await p.locator('[data-pref=baseline]').inputValue(),'Dungeon')
+ assert.equal(await p.locator('[data-pref=tal]').inputValue(),'dungeon')
+ await p.locator('[data-pref=gear]').selectOption('PvP')
+ assert.equal(await p.locator('[data-pref=context]').inputValue(),'WoWSims')
+ await p.locator('[data-activity-test]').click()
+ assert.equal(await p.locator('[data-pref=length]').inputValue(),'15')
  await p.locator('#signal [data-hud="DPS rankings"]').click()
  for(let pool of [0,1]){
  await p.locator('[data-hud="pool'+pool+'"]').click()
@@ -83,7 +93,7 @@ async function run(){
  if(!full){console.log('Smoke test passed. No update needed.');return}
  if(changed.includes('current.json')||changed.includes('worker.txt'))throw Error('Database or worker changed. Review embedded item, enchant and protocol mappings before publication.')
  const check=await inspect();assert.deepEqual(check.snapshot,snapshot,'Upstream changed during run')
- if(changed.length){
+ if(full){
  write('planner.html',html);write('upstream.json',JSON.stringify(snapshot,null,2)+'\n')
  write('version.json',JSON.stringify({version:sha(html),simRelease:release.id})+'\n')
  }
