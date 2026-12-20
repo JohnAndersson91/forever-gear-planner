@@ -1,0 +1,177 @@
+{
+  "druid/balance/gear_sets/pre_raid.gear.siml": [
+    0
+  ],
+  "druid/feralcat/gear_sets/cat.gear.siml": [
+    1
+  ],
+  "druid/feralcat/gear_sets/hybrid.gear.siml": [
+    1
+  ],
+  "hunter/dps/gear_sets/bis_melee.gear.siml": [
+    3,
+    4,
+    5
+  ],
+  "hunter/dps/gear_sets/bis_turret.gear.siml": [
+    3,
+    4,
+    5
+  ],
+  "hunter/dps/gear_sets/bis_weave.gear.siml": [
+    3,
+    4,
+    5
+  ],
+  "hunter/dps/gear_sets/prebis_melee.gear.siml": [
+    3,
+    4,
+    5
+  ],
+  "hunter/dps/gear_sets/prebis_turret.gear.siml": [
+    3,
+    4,
+    5
+  ],
+  "hunter/dps/gear_sets/prebis_weave.gear.siml": [
+    3,
+    4,
+    5
+  ],
+  "mage/dps/gear_sets/preraid.gear.json": [
+    6
+  ],
+  "mage/dps/gear_sets/preraidFire.gear.json": [
+    7
+  ],
+  "mage/dps/gear_sets/preraidFrost.gear.json": [
+    8
+  ],
+  "mage/dps/gear_sets/raidArcane.gear.json": [
+    6
+  ],
+  "mage/dps/gear_sets/raidFire.gear.json": [
+    7
+  ],
+  "mage/dps/gear_sets/raidFrost.gear.json": [
+    8
+  ],
+  "paladin/holy/gear_sets/default.gear.json": [
+    9
+  ],
+  "paladin/protection/gear_sets/balanced_bis.gear.siml": [
+    10
+  ],
+  "paladin/protection/gear_sets/default.gear.siml": [
+    10
+  ],
+  "paladin/protection/gear_sets/offensive_bis.gear.siml": [
+    10
+  ],
+  "paladin/retribution/gear_sets/default.gear.siml": [
+    11
+  ],
+  "paladin/retribution/gear_sets/holy_shock.gear.siml": [
+    11
+  ],
+  "paladin/retribution/gear_sets/p1_unsealed_wrath.gear.siml": [
+    11
+  ],
+  "priest/dps/gear_sets/pre_raid.gear.siml": [
+    14
+  ],
+  "priest/healer/gear_sets/preraid.gear.json": [
+    12,
+    13
+  ],
+  "rogue/dps/gear_sets/backstab/backstab.gear.json": [
+    16
+  ],
+  "rogue/dps/gear_sets/backstab/backstab_preraid.gear.json": [
+    16
+  ],
+  "rogue/dps/gear_sets/hemo/hemo.gear.json": [
+    17
+  ],
+  "rogue/dps/gear_sets/hemo/hemo_preraid.gear.json": [
+    17
+  ],
+  "rogue/dps/gear_sets/muti/muti.gear.json": [
+    15
+  ],
+  "rogue/dps/gear_sets/muti/muti_preraid.gear.json": [
+    15
+  ],
+  "rogue/dps/gear_sets/sinister/sinister_ar.gear.json": [
+    16
+  ],
+  "rogue/dps/gear_sets/sinister/sinister_preraid.gear.json": [
+    16
+  ],
+  "rogue/dps/gear_sets/sinister/sinister_venom.gear.json": [
+    16
+  ],
+  "shaman/elemental/gear_sets/pre_raid.gear.siml": [
+    18
+  ],
+  "shaman/enhancement/gear_sets/pre_raid.gear.siml": [
+    19
+  ],
+  "warlock/dps/gear_sets/aff_wrack.gear.json": [
+    21
+  ],
+  "warlock/dps/gear_sets/demo_fire_brand.gear.json": [
+    22
+  ],
+  "warlock/dps/gear_sets/demo_shadow_brand.gear.json": [
+    22
+  ],
+  "warlock/dps/gear_sets/destro.gear.json": [
+    23
+  ],
+  "warlock/dps/gear_sets/sm_ruin.gear.json": [
+    21
+  ],
+  "warrior/dps/gear_sets/bis_arms.gear.json": [
+    24
+  ],
+  "warrior/dps/gear_sets/bis_fury.gear.json": [
+    25
+  ],
+  "warrior/dps/gear_sets/bis_fury_2h.gear.json": [
+    25
+  ],
+  "warrior/dps/gear_sets/p1_arms.gear.json": [
+    24
+  ],
+  "warrior/dps/gear_sets/p1_fury.gear.json": [
+    25
+  ],
+  "warrior/dps/gear_sets/prebis_arms.gear.json": [
+    24
+  ],
+  "warrior/dps/gear_sets/prebis_fury.gear.json": [
+    25
+  ],
+  "warrior/dps/gear_sets/prebis_fury_2h.gear.json": [
+    25
+  ],
+  "warrior/protection/gear_sets/bis_balanced.gear.json": [
+    26
+  ],
+  "warrior/protection/gear_sets/bis_offensive.gear.json": [
+    26
+  ],
+  "warrior/protection/gear_sets/p1_bis.gear.json": [
+    26
+  ],
+  "warrior/protection/gear_sets/prebis_balanced.gear.json": [
+    26
+  ],
+  "warrior/protection/gear_sets/prebis_offensive.gear.json": [
+    26
+  ],
+  "warrior/protection/gear_sets/preraid.gear.json": [
+    26
+  ]
+}

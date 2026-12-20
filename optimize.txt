@@ -1,0 +1,166 @@
+{
+const seeds=SEED_ROWS,items=ITEM_ROWS,available=new Set(PHASE_IDS)
+const quick=QUICK
+entry.chars={};entry.runes={};entry.buildSettings={};entry.bestRunes={}
+const activate=j=>{kind=entry.kind=book[j].c;entry.spec[kind]=j;moveActivity('Pre-raid');settings().choice=String(profilesBySpec[j]?.['Pre-raid']??'stock')}
+const tags=['Pre','Raid','Epic PvP','R14']
+const tagOf=g=>tags[Math.max(...g.map(n=>Math.max(0,tags.indexOf(items[n]?.category))))]
+const signature=r=>[r.g.join(),r.en.join(),r.t,r.rot].join('|')
+const unique=a=>[...new Map(a.map(r=>[signature(r),r])).values()]
+let ticker='start',tested=0
+function result(t){return results15.get(t.key)?.map(x=>+x.toFixed(3))}
+async function measure(j,a,count){
+ activate(j)
+ const role=[9,10,12,13,20,26].includes(j)
+ const trials=unique(a)
+ for(let k=0;k<trials.length;k+=55){
+ let chunk=trials.slice(k,k+55)
+ let jobs=chunk.map(r=>{
+ let o=simConfig('swap',false,{g:r.g,en:r.en,talent:r.t,aplr:r.rot},role)
+ if(o.noData)throw Error('Missing input '+signature(r))
+ o.key+='|'+count+'|'+r.rot
+ return o
+ })
+ window.trials=count
+ enqueue15(jobs.slice())
+ while(jobs.some(t=>!results15.has(t.key)&&!errors15.has(t.key))){
+ if(paused)throw Error('Paused '+notice15)
+ await new Promise(f=>setTimeout(f,55))
+ }
+ jobs.forEach((t,i)=>{
+ let r=chunk[i],v=result(t)
+ if(!v||v[0]<=0||v[1]<=0)throw Error('Simulation failed '+j+' '+signature(r))
+ r.res=v;r.runs=count;tested++
+ })
+ }
+ return trials
+}
+const top=(a,n=1)=>unique([0,1].flatMap(k=>a.slice().sort((x,y)=>y.res[k]-x.res[k]).slice(0,n)))
+function pools(a,n=1){
+ return unique([0,1,3].flatMap(m=>top(a.filter(x=>tags.indexOf(x.tag)<=m),n)))
+}
+async function solve(j){
+ activate(j)
+ tested=0;ticker='Spec '+j+' · base'
+ const b=presets[j],cl=cn[kind],hunter=cl===3,heal=[9,12,13,20].includes(j),tank=[10,26].includes(j),caster=heal||[0,6,7,8,14,18,21,22,23].includes(j)
+ const side=[6,7,8,9].includes(b.race)?'Horde':'Alliance'
+ const legal=(i,n)=>compatible(i,n).filter(x=>available.has(x.id))
+ const normalize=(g,en)=>g.map((n,i)=>{
+ if(!n)return 0
+ let options=legal(i,n).map(x=>x.id)
+ return [i===9&&en[i]===911?8737:en[i],i===2?2488:0,i===16?8720:0,i===14&&caster?7662:0,i===14&&items[n]?.handType===4&&hunter?2646:0,i===14?1900:0,i===6?8492:0].find(x=>x&&options.includes(x))||0
+ })
+ function row(g,en=b.en,t=b.t,rot=''){
+ return {j,g,en:normalize(g,en),tag:tagOf(g),t,rot}
+ }
+ const valid=g=>g.every((n,i)=>{
+ if(!n)return i===15||i===16
+ let x=items[n]
+ return engine.it[n]&&x&&allowed(x,cl,i)&&[side,'Both'].includes(x.side)&&(!x.unique||g.indexOf(n)===i)&&(!x.limitCategory||!g.some((m,k)=>i!==k&&items[m]?.limitCategory===x.limitCategory))&&(![14,15].includes(i)||j!==15||x.weaponType===2)
+ })
+ let start=seeds.filter(r=>r.j===j&&valid(r.g)).map(r=>row(r.g,r.en?.some(Boolean)?r.en:b.en))
+ if(!start.some(t=>t.tag==='Pre'))throw Error('No pre-raid gear '+j)
+ const pre=start.find(t=>t.tag==='Pre')
+ const rate=x=>{
+ let s=k=>x.s?.[k]||0
+ return heal?s(4)+s(31)*4+s(13)+s(3):tank?s(2)*2+s(22)+s(25)+s(27)/32+s(23)+s(24):caster?s(5)+s(3)*.35+s(17)*1.3+s(18)+s(19)+s(31)+s(({6:6,7:7,8:8,14:11,18:10,21:11,22:11,23:7})[j]||6):s(14)+(hunter?s(15)-s(14)+s(3):0)+s(1)*(hunter?2.45:1.55)+s(0)*(hunter?0:cl===4?1:2)+s(17)*1.8+s(18)*1.4+s(19)*1.5+s(21)*1.4+(j===1?s(16):0)
+ }
+ const candidates=Object.keys(items).map(Number).filter(n=>engine.it[n]&&[side,'Both'].includes(items[n].side))
+ const slot=i=>candidates.filter(n=>allowed(items[n],cl,i)).sort((a,b)=>rate(items[b])-rate(items[a]))
+ const change=(x,i,n)=>{
+ let g=x.g.slice();g[i]=n
+ if(i===14&&items[n].handType===4)g[15]=0
+ if(i===15&&items[g[14]].handType===4)return
+ if(!valid(g))return
+ let en=x.en.slice();if(i===14&&items[n].handType!==items[x.g[14]].handType)en[i]=0
+ return row(g,en,x.t,x.rot)
+ }
+ let choices=start.slice()
+ for(let i=0;i<17;i++){
+ if(i===15&&!pre.g[15]||i===16&&!hunter&&![1,4,5,8,9].includes(cl))continue
+ let all=slot(i)
+ if(i===14)all=all.filter(n=>{
+ const w=items[n]
+ if([10,26].includes(j)&&w.handType===4)return false
+ if([11,19,24].includes(j)&&w.handType!==4)return false
+ return true
+ })
+ if(i<14||i===16&&!hunter)all=[...new Set([0,1,3].flatMap(t=>all.filter(n=>tags.indexOf(items[n].category)<=t).slice(0,i===12||i===13?7:2)))]
+ for(let n of all){
+ let r=change(pre,i,n);if(!r)continue
+ choices.push(r)
+ if(i===16&&hunter)for(let sc of [664,8720]){let en=r.en.slice();en[16]=sc;choices.push(row(r.g,en))}
+ }
+ }
+ if(quick)choices=start.concat(choices.slice(-3))
+ console.log(j,choices.length);let first=await measure(j,choices,quick?2:12)
+ pre.res=first.find(r=>signature(r)===signature(pre)).res; ticker='Spec '+j+' · combinations'
+ let mixes=pools(first,3)
+ for(let m of [0,1,3]){
+ let pool=first.filter(r=>tags.indexOf(r.tag)<=m)
+ let base=top(pool)[0]
+ for(let level of [0,1]){
+ let g=pre.g.slice(),best=pre.res[level]
+ let used=new Set()
+ for(let r of pool.slice().sort((a,b)=>b.res[level]-a.res[level])){
+ if(r.res[level]<=best)break
+ const dif=r.g.flatMap((n,i)=>n===pre.g[i]?[]:[i])
+ if(dif.length!==1||used.has(dif[0]))continue
+ const i=dif[0],h=g.slice();h[i]=r.g[i]
+ if(h[15]&&items[h[14]].handType===4||!valid(h))continue
+ g=h;used.add(i)
+ }
+ mixes.push(row(g))
+ const h=base.g.map((n,i)=>i>=10?g[i]:n)
+ if(valid(h))mixes.push(row(h))
+ }
+ const trinkets=[...new Set(pool.flatMap(r=>r.g.slice(12,14)))].filter(Boolean)
+ const shortlist=trinkets.slice(0,5)
+ for(let i=0;i<shortlist.length;i++)for(let n of shortlist.slice(i+1)){
+ let g=base.g.slice();g[12]=shortlist[i];g[13]=n;if(valid(g))mixes.push(row(g,base.en))
+ }
+ for(let r of top(pool.filter(x=>x.g[14]!==pre.g[14]||x.g[16]!==pre.g[16]),3)){
+ let g=base.g.slice(0,14).concat(r.g.slice(14));if(valid(g))mixes.push(row(g,base.en.slice(0,14).concat(r.en.slice(14))))
+ }
+ }
+ if(quick)mixes=pools(first)
+ const middle=await measure(j,mixes,quick?2:35)
+ ticker='Spec '+j+' · talents and enchants'
+ let finalists=[]
+ for(let x of pools(middle)){
+ let opts=[x]
+ for(let t of talentList(j))if(t.code&&talPoints(t.code).reduce((a,b)=>a+b,0)===51)opts.push({...x,t:t.code})
+ if(hunter)for(let rot of ['3','4','5','Melee'])opts.push({...x,rot})
+ if([6,7,8].includes(j))opts.push({...x,rot:'Frostfire'})
+ for(let i=0;i<17;i++){
+ let options=legal(i,x.g[i])
+ let rated=options.sort((a,b)=>rate({s:b.stats})-rate({s:a.stats})).filter(t=>rate({s:t.stats})>0).slice(0,3)
+ for(let r of options){
+ if(!rated.includes(r)&&!(i===16&&[664,8720].includes(r.id))&&!(i>=14&&[1900,2646,7662,2504,8211,8212,2505,7940].includes(r.id)))continue
+ let en=x.en.slice();en[i]=r.id;opts.push({...x,en})
+ }
+ }
+ if(hunter)for(let n of [13023,279273,278219,278666,278957,...slot(16).filter(n=>items[n].category==='R14')]){
+ let r=change(x,16,n);if(!r)continue
+ for(let sc of [664,8720]){let en=r.en.slice();en[16]=sc;opts.push({...r,en})}
+ }
+ const testedOptions=await measure(j,quick?opts.slice(0,2):opts,quick?2:35)
+ finalists.push(...pools(testedOptions,2),x)
+ for(let k of [0,1]){
+ let en=x.en.slice(),best=Array(17).fill(x.res[k])
+ for(let r of testedOptions)if(r.g.join()===x.g.join())r.en.forEach((n,i)=>{if(n!==x.en[i]&&r.res[k]>best[i]){en[i]=n;best[i]=r.res[k]}})
+ const v=top(testedOptions.filter(r=>r.g.join()===x.g.join())).sort((a,b)=>b.res[k]-a.res[k])[0]
+ finalists.push({...v,en})
+ }
+ }
+ ticker='Spec '+j+' · verification'
+ let last=await measure(j,finalists,quick?3:300)
+ let answer=pools(last,2)
+ for(let t of answer){t.tests=tested;delete t.runs}
+ return answer
+}
+window.statusOpt=()=>[ticker,tested,notice15]
+window.solve=solve
+}
+
+
