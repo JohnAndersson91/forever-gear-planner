@@ -1,0 +1,46 @@
+name: Forever raid parses
+on:
+  schedule:
+    - cron: '27 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/parses.yml','parses.cjs','test-parses.cjs']
+permissions:
+  contents: write
+concurrency:
+  group: forever-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main' && github.repository == 'JohnAndersson91/forever-gear-planner'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test test-parses.cjs
+      - name: Fetch public rankings
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+        run: |
+          if [[ -z "$WCL_CLIENT_ID" || -z "$WCL_CLIENT_SECRET" ]]; then
+            echo "Waiting for WCL_CLIENT_ID and WCL_CLIENT_SECRET. No import performed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node parses.cjs
+      - name: Publish aggregates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f parses.json || exit 0
+          git add -- parses.json
+          git diff --cached --quiet && exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git commit -m "Refresh Forever raid aggregates"
+          gh auth setup-git
+          git pull --rebase origin main
+          git push origin HEAD:main

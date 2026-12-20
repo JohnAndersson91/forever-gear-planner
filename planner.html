@@ -2274,7 +2274,7 @@ const extraCSS=document.createElement('style');extraCSS.textContent="#huntWrap .
 extraCSS.textContent+='#huntWrap .quickStyle,.bowBench .btn,.bowBench select{margin:4px 5px;padding:5px 10px;background:#102d52;color:#a6eaff;border:1px solid #2966a2;border-radius:4px;font-size:12px;cursor:pointer}.bowBench.bearGuide{width:min(610px,92vw);box-sizing:border-box;background:#09172e;border:1px solid #4797da}.bowBench table{width:100%;margin:12px 0;font-size:13px;font-variant-numeric:tabular-nums}.bowBench td,.bowBench th{text-align:right;border-bottom:1px solid #24416b;padding:7px}.bowBench :is(td,th):first-child{text-align:left}.bowBench th{white-space:nowrap;color:#97c1ee}.nearRank{color:#abd5f8}.bowBench small{color:#9fc0df}#huntWrap .scopeStrip{gap:12px}@media(max-width:550px){.bowBench table{font-size:11px}.bowBench td,.bowBench th{padding:4px}}'
 extraCSS.textContent+='#huntWrap .utility{padding:9px 16px;overflow:auto}#huntWrap .utility table{width:100%;margin:8px 0;font-size:12px;text-align:left}#huntWrap .utility td{padding:5px;border-bottom:1px solid #244573}#huntWrap .scopeStrip{flex-wrap:wrap}#huntWrap #desk .method a{color:#8adfff}'
 nav.id='signal';desk.id='desk';radar.id='radar';hud.prepend(nav);root.prepend(desk,radar)
-let tabHUD='Gear',division='DPS',allItems=false,lv=1,elite=true,openRank=-1,side='Both',group='R14',place=-1,bench=null,query='',inspectClass=''
+let tabHUD='Gear',division='DPS',allItems=false,lv=1,elite=false,openRank=-1,side='Both',group='R14',place=-1,bench=null,query='',inspectClass=''
 const btnHUD=(v,label,on=false)=>'<button data-hud="'+v+'" aria-pressed="'+on+'">'+label+'</button>'
 const roleHUD=j=>[9,12,13,20].includes(j)?'HPS':[10,26].includes(j)?'TPS':j===2?'—':'DPS'
 function champion(j,all=allItems){
@@ -2350,18 +2350,72 @@ function nearRank(t){
  return '<p class="nearRank">Within 1% · '+(which>=0&&other.g[which]?'Build with '+esc(itemTitle(other.g[which])):'Another tested setup')+' scored '+other.res[lv].toFixed(1)+' '+division+'. Treat as close.</p>'
 }
 
+let showLogs=false,parseScope='all',parseCache=null,parseState='',parseBusy=false
+const logTabs=()=>toggles(['Pre-raid BiS','Raid BiS','Parses'],showLogs?2:+allItems,'pool')
+const logLink='<a target="_blank" rel="noopener" href="https://forever.warcraftlogs.com/zone/rankings/3002/">Warcraft Logs ↗</a>'
+function validLogData(x){
+ return x?.schema===1&&Number.isFinite(Date.parse(x.date))&&Array.isArray(x.encounters)&&x.encounters.length>0&&x.encounters.every(e=>typeof e.name==='string'&&typeof e.raid==='string'&&Number.isInteger(e.id)&&Number.isInteger(e.zone)&&Array.isArray(e.values)&&e.values.length>=27&&e.values.every(v=>Number.isInteger(v?.n)&&v.n>=0&&v.n<=50&&(v.value===null||Number.isFinite(v.value)&&v.value>0&&v.n>=5)))
+}
+async function loadParses(){
+ if(parseBusy)return
+ parseBusy=true;parseState='Checking raid data…'
+ try{
+ const saved=JSON.parse(localStorage.getItem('forever-parse-summary-v1')||'null')
+ if(validLogData(saved))parseCache=saved
+ }catch{}
+ try{
+ const res=await fetch('https://raw.githubusercontent.com/JohnAndersson91/forever-gear-planner/main/parses.json',{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)})
+ if(!res.ok)throw Error()
+ const doc=await res.json()
+ if(!validLogData(doc))throw Error()
+ parseCache=doc;parseState=''
+ try{localStorage.setItem('forever-parse-summary-v1',JSON.stringify(doc))}catch{}
+ }catch{parseState=parseCache?'Last saved data':'No verified raid samples yet.'}
+ finally{parseBusy=false;if(showLogs&&tabHUD==='DPS rankings')drawDesk()}
+}
+function raidSim(j){
+ if([2,10,26,27].includes(j))return null
+ return records.filter(x=>x.j===j&&['Raid','Pre'].includes(x.tag)).sort((a,b)=>b.res[1]-a.res[1])[0]?.res[1]||null
+}
+function parseBoard(top){
+ const data=parseCache?.encounters||[],raids=new Map(data.map(e=>[e.zone,e.raid]))
+ const groups=[['all','All raids'],...Array.from(raids,([id,name])=>['r'+id,name]),...data.map(e=>['b'+e.id,e.name])]
+ if(!groups.some(x=>x[0]===parseScope))parseScope='all'
+ const fights=data.filter(e=>parseScope==='all'||parseScope==='r'+e.zone||parseScope==='b'+e.id)
+ const role=j=>[10,26,27].includes(j)?'TPS':[2,9,12,13,20].includes(j)?'HPS':'DPS'
+ const metric=division==='HPS'?'HPS':'DPS'
+ const rows=presets.filter(b=>role(b.j)===division).map(b=>{
+ const sims=raidSim(b.j),a=fights.map(e=>e.values[b.j]).filter(x=>x?.value)
+ return {...b,sims,avg:a.length?a.reduce((s,x)=>s+x.value,0)/a.length:null,n:a.reduce((s,x)=>s+x.n,0),bosses:a.length}
+ }).sort((a,b)=>(b.avg||0)-(a.avg||0)||(b.sims||0)-(a.sims||0))
+ const fmt=v=>v==null?'—':v.toFixed(1)
+ const html=rows.map((r,i)=>{
+ const delta=r.avg&&r.sims?(r.avg/r.sims-1)*100:null
+ return '<tr><td>'+(r.avg?i+1:'—')+'</td><td><strong style="color:'+clrs[classNames.indexOf(r.cls)]+'">'+esc(r.cls)+'</strong> '+esc(r.spec)+'</td><td><b>'+fmt(r.avg)+'</b></td><td>'+fmt(r.sims)+'</td><td>'+(delta===null?'—':(delta>0?'+':'')+fmt(delta)+'%')+'</td><td>'+r.n.toLocaleString()+'<small>'+r.bosses+' / '+fights.length+' bosses</small></td></tr>'
+ }).join('')
+ desk.innerHTML=top+'<div class="segments">'+logTabs()+'<i></i>'+toggles(['DPS','Healing','Tanks'],['DPS','HPS','TPS'].indexOf(division),'role')+'</div><div class="segments">'+(data.length?'<select id="parseBoss" aria-label="Raid or boss">'+groups.map(([id,n])=>'<option value="'+id+'" '+(id===parseScope?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>':'')+logLink+'<i></i>'+(parseCache?'<span>Updated '+new Date(parseCache.date).toLocaleDateString()+'</span>':'')+'<span role="status">'+esc(parseState)+'</span>'+btnHUD('retryLogs','Refresh')+'</div>'+
+ '<details class="method"><summary>Top 50 median per boss · 3 min raid sim</summary>Public Warcraft Logs rankings. Each boss counts equally. At least five matching entries per boss required. Missing results are excluded. The gap is relative to the level 63 raid simulation with rank-gated PvP excluded. Fight mechanics, kill times, gear and buffs vary. '+(division==='TPS'?'Tanks show damage only. Threat and damage use different units.':division==='HPS'?'Simulation uses raw healing. Logs reflect actual healing demand.':'')+'</details>'+
+ (data.length?'<div class="parseScroll"><table><thead><tr><th>#</th><th>Spec</th><th>Log '+metric+'</th><th>Raid sim</th><th>Gap</th><th>Samples</th></tr></thead><tbody>'+html+'</tbody></table></div>':'<p class="emptyLogs">Raid results will appear after the first successful Warcraft Logs import.</p>')
+ const el=desk.querySelector('#parseBoss')
+ if(el)el.onchange=()=>{parseScope=el.value;drawDesk()}
+}
+const logCSS=document.createElement('style')
+logCSS.textContent='#desk .parseScroll{overflow:auto}#desk .parseScroll table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}#desk .parseScroll :is(td,th){border-bottom:1px solid #264266;padding:12px 9px;text-align:right}#desk .parseScroll td:nth-child(2),#desk .parseScroll th:nth-child(2){text-align:left}#desk .parseScroll th,#desk .parseScroll small{color:#a7bfde;font-size:12px}#desk .parseScroll small{display:block;white-space:nowrap}#desk .parseScroll b{color:#7fe9ff}#desk .parseScroll tr:hover{background:#102849}#desk .emptyLogs{padding:22px;border:1px solid #27456a;color:#a8bedf}#desk #parseBoss{max-width:100%}@media(max-width:620px){#desk .parseScroll table{font-size:12px}#desk .parseScroll :is(td,th){padding:9px 5px}#desk .parseScroll strong{display:block}}'
+document.head.append(logCSS)
+
 function drawDesk(){
  if(tabHUD==='Farm list')return
- let top='<div class="deckTop"><h2>'+tabHUD+'</h2>'+(tabHUD==='DPS rankings'?'<div class="segments"><a href="https://forevermeta.gg/performance/" target="_blank" rel="noopener">Raid parses ↗</a><a href="https://www.mythicsim.com/wow-forever/tier-list" target="_blank" rel="noopener">4 min sims ↗</a></div>':'')+btnHUD('Gear','← Gear')+'</div>'
+ let top='<div class="deckTop"><h2>'+tabHUD+'</h2>'+(tabHUD==='DPS rankings'?'<div class="segments"><a href="https://www.mythicsim.com/wow-forever/tier-list" target="_blank" rel="noopener">4 min sims ↗</a></div>':'')+btnHUD('Gear','← Gear')+'</div>'
  if(tabHUD==='Talents'){
  const j=getSpec(),c=simConfig()
  desk.innerHTML=top+'<h3>'+kind+' · '+esc(specLabel(j))+'</h3><div class="segments">'+talentList(j).map((t,i)=>btnHUD('tal'+i,esc(t.label),t.code===c.code)).join('')+'</div>'+skillView({cls:kind,t:c.code})+btnHUD('compare','Compare talents ↗')
  return
  }
  if(tabHUD==='PvP & raids'){catalog(top);return}
+ if(showLogs){parseBoard(top);return}
  let rows=presets.filter(b=>roleHUD(b.j)===division).map(b=>champion(b.j)).sort((a,b)=>b.res[lv]-a.res[lv])
  let hi=rows[0].res[lv]
- desk.innerHTML=top+'<div class="segments">'+toggles(['Pre-raid BiS','All gear · Best tested'],+allItems,'pool')+'<i></i>'+toggles(['Level 60','Boss 63'],lv,'level')+'</div><div class="segments">'+toggles(['DPS','Healing','Tanks'],['DPS','HPS','TPS'].indexOf(division),'role')+(allItems?btnHUD('elite',(elite?'✓ ':'')+'Include rank-gated PvP',elite):'')+'</div><details class="method"><summary>Phase 1 · Single target · 3 min · 300 runs per finalist</summary>WoWSims Forever · raid buffs and consumes. Phase 1 rare and epic candidates at item level 50+. Screened weapons, armor, trinkets, set combinations, talents and enchants. Finalists use 300 runs per target. The all-gear pool may include rank-gated gear. A limited search, not an exhaustive maximum. Best mean '+division+' among tested builds. Small differences can be noise. Tier cutoffs are 95%, 85%, 75% and 65% of the leader. Pre-raid excludes raid drops and epic honor gear. All gear adds raid and optional rank-gated gear. Availability varies by unlock week. '+(division==='HPS'?'Raw healing only. Restoration Druid lacks a healing test.':division==='TPS'?'Threat ranking. Check incoming damage before choosing gear.':'Tank and healer tests are separate.')+' <a href="https://github.com/wowsims/forever" target="_blank">Simulator ↗</a> · <a target="_blank" href="https://worldofwarcraft.blizzard.com/en-us/news/24320506">Raids ↗</a> · <a target="_blank" href="https://www.icy-veins.com/wow-forever/pvp-overview">PvP unlocks ↗</a> · <a target="_blank" rel="noopener" href="https://www.mythicsim.com/wow-forever/tier-list">4 min sims ↗</a> · <a target="_blank" rel="noopener" href="https://forevermeta.gg/performance/">Raid logs ↗</a></details>'+
+ desk.innerHTML=top+'<div class="segments">'+logTabs()+'<i></i>'+toggles(['Level 60','Boss 63'],lv,'level')+'</div><div class="segments">'+toggles(['DPS','Healing','Tanks'],['DPS','HPS','TPS'].indexOf(division),'role')+(allItems?btnHUD('elite',(elite?'✓ ':'')+'Include rank-gated PvP',elite):'')+'</div><details class="method"><summary>Phase 1 · Single target · 3 min · 300 runs per finalist</summary>WoWSims Forever · raid buffs and consumes. Phase 1 rare and epic candidates at item level 50+. Screened weapons, armor, trinkets, set combinations, talents and enchants. Finalists use 300 runs per target. The all-gear pool may include rank-gated gear. A limited search, not an exhaustive maximum. Best mean '+division+' among tested builds. Small differences can be noise. Tier cutoffs are 95%, 85%, 75% and 65% of the leader. Pre-raid excludes raid drops and epic honor gear. All gear adds raid and optional rank-gated gear. Availability varies by unlock week. '+(division==='HPS'?'Raw healing only. Restoration Druid lacks a healing test.':division==='TPS'?'Threat ranking. Check incoming damage before choosing gear.':'Tank and healer tests are separate.')+' <a href="https://github.com/wowsims/forever" target="_blank">Simulator ↗</a> · <a target="_blank" href="https://worldofwarcraft.blizzard.com/en-us/news/24320506">Raids ↗</a> · <a target="_blank" href="https://www.icy-veins.com/wow-forever/pvp-overview">PvP unlocks ↗</a> · <a target="_blank" rel="noopener" href="https://www.mythicsim.com/wow-forever/tier-list">4 min sims ↗</a> · <a target="_blank" rel="noopener" href="https://forevermeta.gg/performance/">Raid logs ↗</a></details>'+
  rows.map((t,i)=>{
  let b={...presets[t.j],t:t.t||presets[t.j].t},v=t.res[lv],pct=v/hi*100,tier=['S','A','B','C','D'][[95,85,75,65].filter(n=>pct<n).length],pre=champion(t.j,false),delta=(v/pre.res[lv]-1)*100
  let details=''
@@ -2413,8 +2467,9 @@ function clickHUD(e){
  if(v==='Gear'){tabHUD='Gear';if(!['gear','book','rogue'].includes(page)){homeR();render()}else hudSync();return}
  if(v==='compare'){tabHUD='Gear';hudSync();let t=spBox.querySelector('.talentTrial');if(t){t.open=true;t.scrollIntoView()}return}
  if(v.startsWith('tal')){settings().choice=talentList(getSpec())[k].id;saveAtlas();render();return}
- if(v==='best'){tabHUD='DPS rankings';allItems=true;division=roleHUD(getSpec());openRank=getSpec()}
- else if(v.startsWith('pool'))allItems=!!k
+ if(v==='best'){showLogs=false;tabHUD='DPS rankings';allItems=true;division=roleHUD(getSpec());openRank=getSpec()}
+ else if(v.startsWith('pool')){showLogs=k===2;if(!showLogs)allItems=k===1;else loadParses();openRank=-1}
+ else if(v==='retryLogs'){loadParses()}
  else if(v.startsWith('level'))lv=k
  else if(v.startsWith('role')){division=['DPS','HPS','TPS'][k];openRank=-1}
  else if(v==='elite')elite=!elite
