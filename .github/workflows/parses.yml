@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/parses.yml','parses.cjs','test-parses.cjs']
+    paths: ['.github/workflows/parses.yml','meta.cjs','parses.cjs','test-parses.cjs']
 permissions:
   contents: write
 concurrency:
@@ -21,16 +21,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node --test test-parses.cjs
-      - name: Fetch public rankings
-        env:
-          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
-          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
-        run: |
-          if [[ -z "$WCL_CLIENT_ID" || -z "$WCL_CLIENT_SECRET" ]]; then
-            echo "Waiting for WCL_CLIENT_ID and WCL_CLIENT_SECRET. No import performed." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          node parses.cjs
+      - run: node meta.cjs
       - name: Publish aggregates
         env:
           GH_TOKEN: ${{ github.token }}

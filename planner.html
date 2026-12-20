@@ -2352,9 +2352,9 @@ function nearRank(t){
 
 let showLogs=false,parseScope='all',parseCache=null,parseState='',parseBusy=false
 const logTabs=()=>toggles(['Pre-raid BiS','Raid BiS','Parses'],showLogs?2:+allItems,'pool')
-const logLink='<a target="_blank" rel="noopener" href="https://forever.warcraftlogs.com/zone/rankings/3002/">Warcraft Logs ↗</a>'
+const logLink='<a target="_blank" rel="noopener" href="https://forever.warcraftlogs.com/zone/rankings/3002/">Warcraft Logs ↗</a> · <a target="_blank" rel="noopener" href="https://forevermeta.gg/performance/">Forever Meta ↗</a>'
 function validLogData(x){
- return x?.schema===1&&Number.isFinite(Date.parse(x.date))&&Array.isArray(x.encounters)&&x.encounters.length>0&&x.encounters.every(e=>typeof e.name==='string'&&typeof e.raid==='string'&&Number.isInteger(e.id)&&Number.isInteger(e.zone)&&Array.isArray(e.values)&&e.values.length>=27&&e.values.every(v=>Number.isInteger(v?.n)&&v.n>=0&&v.n<=50&&(v.value===null||Number.isFinite(v.value)&&v.value>0&&v.n>=5)))
+ return x?.schema===1&&x.source==='Forever Meta'&&Number.isFinite(Date.parse(x.date))&&Array.isArray(x.encounters)&&x.encounters.length>0&&x.encounters.every(e=>typeof e.name==='string'&&typeof e.raid==='string'&&Number.isInteger(e.id)&&Number.isInteger(e.zone)&&Array.isArray(e.values)&&e.values.length>=27&&e.values.every(v=>Number.isInteger(v?.n)&&v.n>=0&&v.n<=50&&(v.value===null||Number.isFinite(v.value)&&v.value>0&&v.n>=5)))
 }
 async function loadParses(){
  if(parseBusy)return
@@ -2394,8 +2394,8 @@ function parseBoard(top){
  return '<tr><td>'+(r.avg?i+1:'—')+'</td><td><strong style="color:'+clrs[classNames.indexOf(r.cls)]+'">'+esc(r.cls)+'</strong> '+esc(r.spec)+'</td><td><b>'+fmt(r.avg)+'</b></td><td>'+fmt(r.sims)+'</td><td>'+(delta===null?'—':(delta>0?'+':'')+fmt(delta)+'%')+'</td><td>'+r.n.toLocaleString()+'<small>'+r.bosses+' / '+fights.length+' bosses</small></td></tr>'
  }).join('')
  desk.innerHTML=top+'<div class="segments">'+logTabs()+'<i></i>'+toggles(['DPS','Healing','Tanks'],['DPS','HPS','TPS'].indexOf(division),'role')+'</div><div class="segments">'+(data.length?'<select id="parseBoss" aria-label="Raid or boss">'+groups.map(([id,n])=>'<option value="'+id+'" '+(id===parseScope?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select>':'')+logLink+'<i></i>'+(parseCache?'<span>Updated '+new Date(parseCache.date).toLocaleDateString()+'</span>':'')+'<span role="status">'+esc(parseState)+'</span>'+btnHUD('retryLogs','Refresh')+'</div>'+
- '<details class="method"><summary>Top 50 median per boss · 3 min raid sim</summary>Public Warcraft Logs rankings. Each boss counts equally. At least five matching entries per boss required. Missing results are excluded. The gap is relative to the level 63 raid simulation with rank-gated PvP excluded. Fight mechanics, kill times, gear and buffs vary. '+(division==='TPS'?'Tanks show damage only. Threat and damage use different units.':division==='HPS'?'Simulation uses raw healing. Logs reflect actual healing demand.':'')+'</details>'+
- (data.length?'<div class="parseScroll"><table><thead><tr><th>#</th><th>Spec</th><th>Log '+metric+'</th><th>Raid sim</th><th>Gap</th><th>Samples</th></tr></thead><tbody>'+html+'</tbody></table></div>':'<p class="emptyLogs">Raid results will appear after the first successful Warcraft Logs import.</p>')
+ '<details class="method"><summary>Top 50 median per boss · 3 min raid sim</summary>Warcraft Logs via Forever Meta. Logs include mixed gear and fight lengths. Each boss counts equally. At least 20 matching entries per boss required. Missing results are excluded. The gap is relative to the level 63 raid simulation with rank-gated PvP excluded. Fight mechanics, kill times, gear and buffs vary. '+(division==='TPS'?'Forever Meta excludes tanks.':division==='HPS'?'Simulation uses raw healing. Logs reflect actual healing demand.':'')+'</details>'+
+ (division==='TPS'?'<p class="emptyLogs">Forever Meta excludes tanks. See Raid BiS for simulated threat.</p>':data.length?'<div class="parseScroll"><table><thead><tr><th>#</th><th>Spec</th><th>Log '+metric+'</th><th>Raid sim</th><th>Gap</th><th>Top parses</th></tr></thead><tbody>'+html+'</tbody></table></div>':'<p class="emptyLogs">Raid results will appear after the first successful Forever Meta import.</p>')
  const el=desk.querySelector('#parseBoss')
  if(el)el.onchange=()=>{parseScope=el.value;drawDesk()}
 }
