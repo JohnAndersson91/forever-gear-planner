@@ -1,0 +1,36 @@
+{
+entry.chars={};entry.buildSettings={};entry.runes={};entry.bestRunes={}
+let jobs=[],refs=[]
+function put(c,name){
+ if(c.noData)throw Error('Missing '+name+' '+c.idx)
+ jobs.push(c);refs.push([name,c.key])
+}
+const full=FULL_BATCH
+records.forEach(({j,g,en},i)=>{
+ if(!full&&i!==0)return
+ kind=entry.kind=book[j].c;entry.spec[kind]=j;moveActivity('Pre-raid')
+ put(simConfig('swap',false,{g,en},[9,10,12,13,20,26].includes(j)),i)
+})
+if(full){
+for(let j=0;j<book.length;j++){
+kind=entry.kind=book[j].c;entry.spec[kind]=j
+for(let m of [...modeNames,...(farmingNames[j]?['Farming']:[])]){
+moveActivity(m)
+let c=simConfig(currentMode(),true),g=c.ids
+put(c,m)
+let alt=planRunes(g,j,currentMode(),[],true)
+if(alt.join()===c.ench.join()){
+for(const i of [14,6,5,0,9]){
+ if(!g[i])continue
+ let other=compatible(i,g[i]).find(r=>r.id!==alt[i]&&engine.en[r.id]&&(m!=='Sustain'||[31,13,39,2,29].every(k=>(r.stats[k]||0)===(runeBy.get(alt[i])?.stats[k]||0))))
+ if(other){alt[i]=other.id;break}
+}}
+if(m!=='Sustain'||[31,13,39,2,29].every(k=>alt.every((n,i)=>(runeBy.get(n)?.stats[k]||0)===(runeBy.get(c.ench[i])?.stats[k]||0))))put(simConfig('swap',false,{g,en:alt}),'ench')
+}}
+kind=entry.kind='Warrior';entry.spec[kind]=26
+for(let m of modeNames){moveActivity(m);settings().choice='offprot';put(simConfig(currentMode(),true),'offensive');put(simConfig(currentMode(),true,null,true),'threat')}
+}
+window.scores=()=>refs.map(([n,k])=>[n,k,results15.get(k)?.map(x=>+x.toFixed(3))])
+window.progress=()=>[refs.filter(t=>results15.has(t[1])).length,refs.length,paused||errors15.size]
+enqueue15(jobs)
+}
