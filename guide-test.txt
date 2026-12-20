@@ -1,0 +1,47 @@
+ const current=records.filter(x=>x.j===j)
+ const cases=[],baselines=[]
+ for(let tier=0;tier<=2;tier++){
+ const max=[0,1,3][tier],label=['Pre','Raid','PvP'][tier]
+ const bases=top(current.filter(x=>tags.indexOf(x.tag)<=max))
+ const target=bases.slice().sort((x,y)=>y.res[1]-x.res[1])[0]
+ baselines.push(...bases)
+ for(let [name,ids] of guideSets[j]){
+ if(tier===0&&ids.some(n=>items[n]?.category==='Raid')&&!/pre|budget/i.test(name))continue
+ if(tier===2&&!ids.some(n=>tags.indexOf(items[n]?.category)>1))continue
+ const g=target.g.slice()
+ const fit=(n,i)=>n&&items[n]&&engine.it[n]&&allowed(items[n],cl,i)&&[side,'Both'].includes(items[n].side)&&tags.indexOf(items[n].category)<=max
+ for(let i=0;i<17;i++){
+ let n=ids[i]
+ if(!fit(n,i))continue
+ if(i===14&&items[n].handType!==4&&!ids[15]&&!target.g[15]&&items[target.g[14]].handType===4)continue
+ if(i===14&&tank&&items[n].handType===4)continue
+ if(i===15&&items[g[14]].handType===4)continue
+ if(i===14&&j===15&&items[n].weaponType!==2)continue
+ if(i===15&&j===15&&items[n].weaponType!==2)continue
+ g[i]=n
+ }
+ if(items[g[14]].handType===4)g[15]=0
+ if(!valid(g)||(!g[15]&&items[g[14]].handType!==4&&target.g[15])||tank&&items[g[15]]?.weaponType!==7){
+ for(let i of [10,11,12,13,14,15])g[i]=target.g[i]
+ }
+ if(!valid(g))continue
+ const add=(a,variant)=>{
+ if(!valid(a))return
+ const r=row(a,target.en,target.t,target.rot)
+ cases.push({r,label,name:variant,matched:a.filter((n,i)=>n&&n===ids[i]).length,slots:a.filter(Boolean).length})
+ }
+ add(g,name)
+ if(hunter&&g[16]!==13023)add(g.slice(0,16).concat(13023),name+' + Eaglehorn')
+ }
+ }
+ if(!cases.length)throw Error('No valid Wowhead combinations '+j)
+ const trial=await measure(j,[...cases.map(c=>c.r),...baselines],300)
+ const lookup=new Map(trial.map(x=>[signature(x),x]))
+ const report=cases.map(({r,label,name,matched,slots})=>{
+ const result=lookup.get(signature(r))
+ const base=baselines.filter(x=>tags.indexOf(x.tag)<={Pre:0,Raid:1,PvP:3}[label]).map(x=>lookup.get(signature(x))).sort((a,b)=>b.res[1]-a.res[1])[0]
+ return {label,name,matched,slots,gear:r.g,boss:result.res[1],baseline:base.res[1],delta:+(result.res[1]-base.res[1]).toFixed(3)}
+ })
+ const rows=pools([...current,...trial],2)
+ for(let r of rows){delete r.runs;r.tests=Math.max(...current.map(x=>x.tests))+trial.length}
+ return {rows,report}

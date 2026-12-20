@@ -1,0 +1,99 @@
+name: Compare Wowhead Forever gear
+on:
+  schedule:
+    - cron: '47 10 * * *'
+  workflow_dispatch:
+  push:
+    branches: [guide-publish]
+    paths: ['.github/workflows/guides.yml','guides.cjs','guide-test.txt','decode.cjs']
+permissions:
+  contents: read
+concurrency:
+  group: forever-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      refresh: ${{ steps.live.outputs.refresh }}
+      data: ${{ steps.live.outputs.data }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: live
+        run: |
+          node guides.cjs
+          echo "data=$(gzip -cn guides.json | base64 -w0)" >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet -- guides.json || ! cmp -s version.json guide-version.json || [[ "$GITHUB_EVENT_NAME" != schedule ]]; then
+            echo "refresh=yes" >> "$GITHUB_OUTPUT"
+          fi
+  optimize:
+    needs: check
+    if: needs.check.outputs.refresh == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,1,2,3,4,5,6,7,8]
+    outputs:
+      class0: ${{ steps.test.outputs.class0 }}
+      class1: ${{ steps.test.outputs.class1 }}
+      class2: ${{ steps.test.outputs.class2 }}
+      class3: ${{ steps.test.outputs.class3 }}
+      class4: ${{ steps.test.outputs.class4 }}
+      class5: ${{ steps.test.outputs.class5 }}
+      class6: ${{ steps.test.outputs.class6 }}
+      class7: ${{ steps.test.outputs.class7 }}
+      class8: ${{ steps.test.outputs.class8 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.1
+      - id: test
+        env:
+          GUIDES: ${{ needs.check.outputs.data }}
+        run: |
+          echo "$GUIDES" | base64 -d | gzip -d > guides.json
+          node opt.cjs guides ${{ matrix.group }}
+  verify:
+    needs: [check, optimize]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate results
+        env:
+          GUIDES: ${{ needs.check.outputs.data }}
+          PART0: ${{ needs.optimize.outputs.class0 }}
+          PART1: ${{ needs.optimize.outputs.class1 }}
+          PART2: ${{ needs.optimize.outputs.class2 }}
+          PART3: ${{ needs.optimize.outputs.class3 }}
+          PART4: ${{ needs.optimize.outputs.class4 }}
+          PART5: ${{ needs.optimize.outputs.class5 }}
+          PART6: ${{ needs.optimize.outputs.class6 }}
+          PART7: ${{ needs.optimize.outputs.class7 }}
+          PART8: ${{ needs.optimize.outputs.class8 }}
+        run: |
+          echo "$GUIDES" | base64 -d | gzip -d > guides.json
+          node combine.cjs guides
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.1
+          node run.cjs guides
+          cp version.json guide-version.json
+      - name: Publish verified update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- guide-version.json guide-report.json guides.json ranked.json planner.html version.json upstream.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Keep verified Wowhead and planner winners"
+          gh auth setup-git
+          git push origin HEAD:"$GITHUB_REF_NAME"

@@ -1,9 +1,9 @@
 const fs=require('fs'),z=require('zlib'),assert=require('assert/strict')
-let all=[],sha
+let all=[],sha,report={}
 for(let j=0;j<9;j++){
  const str=process.env['PART'+j]||fs.readFileSync('group'+j+'.txt','utf8')
  const p=JSON.parse(z.gunzipSync(Buffer.from(str,'base64')))
- sha??=p.sha
+ Object.assign(report,p.report);sha??=p.sha
  assert.equal(sha,p.sha)
  for(const x of p.rows){
  assert.equal(Math.floor(x.j/3),j)
@@ -15,3 +15,8 @@ for(let j=0;j<9;j++){
 for(let j=0;j<27;j++)if(j!==2)assert(all.some(x=>x.j===j&&x.tag==='Pre'))
 console.log(all.length,'finalist records',sha)
 fs.writeFileSync('ranked.json',JSON.stringify({sha,rows:all}))
+if(process.argv[2]==='guides'){
+ assert.equal(Object.keys(report).length,26)
+ for(let a of Object.values(report))for(let tier of ['Pre','Raid'])assert(a.some(x=>x.label===tier&&x.matched>=5&&x.boss>0&&x.baseline>0))
+ fs.writeFileSync('guide-report.json',JSON.stringify(report,null,1)+'\n')
+}

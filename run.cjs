@@ -23,11 +23,11 @@ async function inspect(){
  return {snapshot,gz}
 }
 async function run(){
- const local=mode==='local'
+ const local=mode==='local'||mode==='guides'
  const {snapshot,gz}=local?{snapshot:old,gz:Buffer.from(engine.wasm,'base64')}:await inspect()
  const changed=Object.keys(old).filter(k=>old[k]!==snapshot[k])
  console.log('Upstream',snapshot,'Changed',changed)
- const full=mode==='full'||changed.length>0
+ const full=mode==='full'||mode==='guides'||changed.length>0
  const sim=zlib.gunzipSync(gz,{maxOutputLength:64000000})
  assert(WebAssembly.validate(sim))
  const release={...snapshot,id:sha(JSON.stringify(snapshot)).slice(0,20),date:new Date().toISOString().slice(0,10),note:'Re-simulated presets, enchant alternatives and tier lists.'}
@@ -92,7 +92,7 @@ async function run(){
  assert.equal(errors.length,0)
  if(!full){console.log('Smoke test passed. No update needed.');return}
  if(changed.includes('current.json')||changed.includes('worker.txt'))throw Error('Database or worker changed. Review embedded item, enchant and protocol mappings before publication.')
- const check=await inspect();assert.deepEqual(check.snapshot,snapshot,'Upstream changed during run')
+ const check=local?{snapshot:old}:await inspect();assert.deepEqual(check.snapshot,snapshot,'Upstream changed during run')
  if(full){
  write('planner.html',html);write('upstream.json',JSON.stringify(snapshot,null,2)+'\n')
  write('version.json',JSON.stringify({version:sha(html),simRelease:release.id})+'\n')

@@ -1,10 +1,11 @@
 const fs=require('fs'),{chromium}=require('playwright-core'),z=require('zlib'),crypto=require('crypto')
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex')
+const compare=process.argv[2]==='guides',report={}
 const quick=process.argv[2]==='quick',group=+process.argv[3]
 async function main(){
  let h=fs.readFileSync('planner.html','utf8'),s=h.split('const engine=')[1].split('\n')[0],e=JSON.parse(s)
  const old=require('./upstream.json')
- if(!quick){
+ if(!quick&&!compare){
  let response=await fetch('https://www.wowsims.com/forever/lib.wasm.gz')
  if(!response.ok)throw Error('Missing engine')
  const gzip=Buffer.from(await response.arrayBuffer())
@@ -12,7 +13,11 @@ async function main(){
  }
  e.cache={}
  h=h.replace(s,()=>JSON.stringify(e))
- const refs=quick?[]:await require('./references.cjs')(group,process.env.REVISION||old.commit);const code=fs.readFileSync('optimize.txt','utf8').replace('SEED_ROWS',()=>JSON.stringify(require('./seeds.json').concat(refs))).replace('ITEM_ROWS',()=>JSON.stringify(require('./pool.json'))).replace('PHASE_IDS',JSON.stringify(require('./phase.json'))).replace('QUICK',String(quick))
+ const refs=quick||compare?[]:await require('./references.cjs')(group,process.env.REVISION||old.commit);let code=fs.readFileSync('optimize.txt','utf8').replace('SEED_ROWS',()=>JSON.stringify(require('./seeds.json').concat(refs))).replace('ITEM_ROWS',()=>JSON.stringify(require('./pool.json'))).replace('PHASE_IDS',JSON.stringify(require('./phase.json'))).replace('QUICK',String(quick))
+ if(compare){
+ const data=require('./guides.json').map(x=>x.sets)
+ code=code.slice(0,code.indexOf(' let start=')).replace('const seeds=',()=> 'const guideSets='+JSON.stringify(data)+';const seeds=')+fs.readFileSync('guide-test.txt','utf8')+'\n}\n'+code.slice(code.indexOf('window.statusOpt='))
+ }
  h=h.slice(0,h.lastIndexOf('render()'))+code+h.slice(h.lastIndexOf('render()')+8)
  h=h.replace('[8,100,16,...byteVar(747)]','[8,...byteVar(window.trials),16,...byteVar(747)]').replace('if(!role)rotationFor(cfg,ids);else cfg.apl=engine.pr[idx][3]',"if(!role)rotationFor(cfg,ids);else cfg.apl=engine.pr[idx][3];if(override?.aplr)cfg.apl=engine.rot[override.aplr]||engine.pr[+override.aplr][3]").replace('Math.min(2,pending15.size)','Math.min(4,pending15.size)')
   if(!h.includes('if(override?.aplr)'))h=h.replace('const {code,apl}=cfg','if(override?.aplr)cfg.apl=engine.rot[override.aplr]||engine.pr[+override.aplr][3]; const {code,apl}=cfg')
@@ -26,12 +31,13 @@ async function main(){
  for(let j=0;j<27;j++)if(j!==2&&(!Number.isInteger(group)||Math.floor(j/3)===group)){
  const timer=setInterval(async()=>console.log(await p.evaluate(()=>statusOpt()).catch(()=>'-')),30000)
  try{
- const r=await p.evaluate(j=>solve(j),j)
+ let r=await p.evaluate(j=>solve(j),j);if(compare){report[j]=r.report;r=r.rows;fs.writeFileSync("guide-report.json",JSON.stringify(report,null,1))}
  console.log(j,r.length,r[0].tests,Math.max(...r.map(x=>x.res[1])))
  rows.push(...r)
  }finally{clearInterval(timer)}
  }
- const output=z.gzipSync(JSON.stringify({sha:e.sha,rows})).toString('base64')
+ if(compare&&!Number.isInteger(group)){if(Object.keys(report).length!==26||Object.values(report).some(a=>!['Pre','Raid'].every(t=>a.some(x=>x.label===t))))throw Error('Missing tier comparison');fs.writeFileSync('ranked.json',JSON.stringify({sha:e.sha,rows}));return}
+ const output=z.gzipSync(JSON.stringify({sha:e.sha,rows,report})).toString('base64')
  if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,'class'+group+'='+output+'\n')
  else fs.writeFileSync('group'+group+'.txt',output)
  }finally{await b.close()}
