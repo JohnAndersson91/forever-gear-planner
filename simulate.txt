@@ -1,6 +1,29 @@
 {
 entry.chars={};entry.buildSettings={};entry.runes={};entry.bestRunes={}
 let jobs=[],refs=[]
+for(const row of records){
+ kind=entry.kind=book[row.j].c;entry.spec[kind]=row.j
+ for(let i=0;i<17;i++)if(row.en[i]&&!compatible(i,row.g[i]).some(o=>o.id===row.en[i]))throw Error('Unavailable ranked enchant '+[row.j,i,row.en[i]])
+}
+kind=entry.kind='Hunter';entry.spec.Hunter=3
+for(let [slot,name] of [[5,'Enchant Bracer - Greater Agility'],[6,'Enchant Gloves - Agility'],[9,'Enchant Boots - Greater Agility']]){
+ if(matchEnchant({en:name},slot)!==1887)throw Error('Import failed '+name)
+}
+
+for(let j=0;j<book.length;j++){
+ kind=entry.kind=book[j].c;entry.spec[kind]=j
+ if(!selectRecord(j,'Pre-raid'))continue
+ moveActivity('Pre-raid')
+ const key=runeKey(currentMode(),j),original=simConfig(),i=original.ench.findIndex(Boolean)
+ if(i<0)throw Error('Missing test enchant '+j)
+ entry.runes[key]={[i]:0}
+ moveActivity('Top')
+ if(simConfig().ench.join()!==selectRecord(j,'Top').en.join())throw Error('Enchant crossed builds '+j)
+ moveActivity('Pre-raid')
+ if(simConfig().ench[i]!==0||simConfig(currentMode(),true).ench[i]!==original.ench[i])throw Error('Manual enchant lost '+j)
+ delete entry.runes[key]
+ if(simConfig().ench.join()!==original.ench.join())throw Error('Reset failed '+j)
+}
 function put(c,name){
  if(c.noData||!c.ench.every(n=>!n||liveEnchants.has(n)))throw Error('Missing or out-of-phase input '+name+' '+c.idx+' '+c.ench.join())
  jobs.push(c);refs.push([name,c.key])
@@ -13,6 +36,8 @@ moveActivity(m)
 const pref=preference()
 Object.assign(pref,{choice:'dungeon',context:'WoWSims',con:true,length:0})
 let c=simConfig(currentMode(),true),g=c.ids
+const winner=selectRecord(j,m)
+if(winner&&(winner.g.join()!==c.ids.join()||winner.en.join()!==c.ench.join()))throw Error('Displayed enchants differ from verified build '+j+' '+m)
 put(c,m)
 if(!full)break
 if(['PvP','Solo','Dungeon','Farming','Sustain','Starter'].includes(m)){

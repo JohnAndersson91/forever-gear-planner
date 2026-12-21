@@ -21,3 +21,9 @@ Daily [raid parse checks](../../actions/workflows/parses.yml) use public boss me
 Some upstream changes to talents, rotation definitions or the simulation protocol may require manual adaptation. GitHub may pause scheduled runs after 60 days without repository activity.
 
 Never commit character imports, tokens or local state. WoWSims credits and license are embedded in planner.html.
+
+### Release checks
+
+The daily workflow audits enchant variants by effect, slot, weapon, class and phase. Changes to WoWSims or guide data trigger a fresh comparison. Each eligible enchant is screened separately on shortlisted builds. Combined improvements and unchanged previous builds are tested with 300 iterations per target. This search does not exhaust every possible combination.
+
+The release stops if a previous build is missing, its inputs change, or the winners lose to that build under the same simulation settings and gear limits. Browser checks cover ranked gear, enchant imports, manual overrides and resets. The published scores can change when the simulator changes.
