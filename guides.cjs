@@ -21,7 +21,8 @@ async function main(){
  if(id&&/^(pre[- ]?(raid)?[- ]?)?(bis|best|great|good)|^(head|neck|shoulder|back|chest|wrist|hands|waist|legs|feet|finger|ring|trinket|main|off|weapon|ranged|relic)/i.test(rank))rows.push([rank.slice(0,35),id])
  }
  if(!sets.length&&!rows.length)throw Error('No matching gear')
- data[j]={url,sets:require('./decode.cjs').extract(j,sets,rows)}
+ let suffix={};data[j]={url,sets:require('./decode.cjs').extract(j,sets,rows,suffix),suffix}
+ if(old[j]&&data[j].sets.length<old[j].sets.length)throw Error('Missing guide variant')
  console.log(j,sets.length,rows.length)
  }catch(e){missed++;console.log('::warning::'+j+' '+e.message);data[j]=old[j]||null}
  await new Promise(r=>setTimeout(r,1500))

@@ -2,7 +2,7 @@ const fs=require('fs'),old=require('./upstream.json')
 ;(async()=>{
 let same=true
 async function fetchFile(url){let r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return Buffer.from(await r.arrayBuffer())}
-const rev=JSON.parse(await fetchFile('https://api.github.com/repos/wowsims/forever/commits/master')).sha
+const rev=require('child_process').execFileSync('git',['ls-remote','https://github.com/wowsims/forever.git','refs/heads/master'],{encoding:'utf8',timeout:45000}).split(/\s/)[0]
 if(!/^[a-f0-9]{40}$/.test(rev))throw Error('Revision')
 for(let [f,k] of [['lib.wasm.gz','current.gz'],['assets/database/db.json','current.json'],['sim_worker.js','worker.txt'],['hunter/dps/','entry']]){
  let data=await fetchFile('https://www.wowsims.com/forever/'+f)

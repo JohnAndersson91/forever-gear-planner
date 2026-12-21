@@ -28,7 +28,7 @@
  const add=(a,variant)=>{
  if(!valid(a))return
  const r=row(a,target.en,target.t,target.rot)
- cases.push({r,exact:ids.join()===a.join()&&!a.some(n=>items[n]?.random),label,name:variant,matched:a.filter((n,i)=>n&&n===ids[i]).length,slots:a.filter(Boolean).length})
+ cases.push({r,exact:ids.join()===a.join()&&!a.some(n=>items[n]?.random&&!engine.guideSuffix?.[n]),label,name:variant,matched:a.filter((n,i)=>n&&n===ids[i]).length,slots:a.filter(Boolean).length})
  }
  add(g,name)
  if(hunter&&g[16]!==13023)add(g.slice(0,16).concat(13023),name+' + Eaglehorn')

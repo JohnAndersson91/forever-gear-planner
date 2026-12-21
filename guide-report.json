@@ -1,9 +1,10 @@
 {
  "0": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid BiS",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     226773,
@@ -24,42 +25,44 @@
     0,
     272430
    ],
-   "boss": 898.935,
-   "baseline": 902.067,
-   "delta": -3.132
+   "boss": 894.267,
+   "baseline": 897.371,
+   "delta": -3.104
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Active BiS",
-   "matched": 12,
+   "matched": 16,
    "slots": 16,
    "gear": [
     278457,
     278495,
-    278607,
+    278946,
     278270,
     278307,
     280208,
-    279485,
+    278941,
     18405,
     278414,
     278274,
+    278395,
     278981,
-    22339,
     272438,
     278304,
     278229,
     0,
     272430
    ],
-   "boss": 1009.474,
-   "baseline": 982.065,
-   "delta": 27.409
+   "boss": 1022.708,
+   "baseline": 1004.363,
+   "delta": 18.345
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid BiS",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     226773,
@@ -80,13 +83,14 @@
     0,
     272430
    ],
-   "boss": 898.935,
-   "baseline": 982.065,
-   "delta": -83.13
+   "boss": 894.267,
+   "baseline": 1004.363,
+   "delta": -110.096
   }
  ],
  "1": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Set 3",
    "matched": 16,
@@ -110,14 +114,15 @@
     0,
     220606
    ],
-   "boss": 971.731,
-   "baseline": 1020.525,
-   "delta": -48.794
+   "boss": 967.706,
+   "baseline": 1015.211,
+   "delta": -47.505
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "True BiS",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     278488,
@@ -138,11 +143,12 @@
     0,
     220606
    ],
-   "boss": 1074.445,
-   "baseline": 1066.988,
-   "delta": 7.457
+   "boss": 1069.508,
+   "baseline": 1069.508,
+   "delta": 0
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Alternative BiS",
    "matched": 16,
@@ -166,11 +172,12 @@
     0,
     220606
    ],
-   "boss": 1056.897,
-   "baseline": 1066.988,
-   "delta": -10.091
+   "boss": 1051.459,
+   "baseline": 1069.508,
+   "delta": -18.049
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Set 3",
    "matched": 16,
@@ -194,13 +201,14 @@
     0,
     220606
    ],
-   "boss": 980.168,
-   "baseline": 1066.988,
-   "delta": -86.82
+   "boss": 974.173,
+   "baseline": 1069.508,
+   "delta": -95.335
   }
  ],
  "3": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "pre-BiS",
    "matched": 16,
@@ -224,11 +232,12 @@
     0,
     19107
    ],
-   "boss": 983.782,
-   "baseline": 996.584,
-   "delta": -12.802
+   "boss": 978.822,
+   "baseline": 1001.912,
+   "delta": -23.09
   },
   {
+   "exact": false,
    "label": "Pre",
    "name": "pre-BiS + Eaglehorn",
    "matched": 15,
@@ -252,67 +261,70 @@
     0,
     13023
    ],
-   "boss": 1006.172,
-   "baseline": 996.584,
-   "delta": 9.588
+   "boss": 1001.912,
+   "baseline": 1001.912,
+   "delta": 0
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Phase 1 BiS",
    "matched": 15,
    "slots": 16,
    "gear": [
     280898,
-    18404,
+    279498,
     280897,
     278962,
     280896,
-    278499,
+    278977,
     280893,
     278308,
     278436,
     280894,
     278433,
-    19325,
-    16022,
+    280212,
+    22321,
     13965,
     278669,
     0,
     278219
    ],
-   "boss": 1100.635,
-   "baseline": 1087.691,
-   "delta": 12.944
+   "boss": 1103.025,
+   "baseline": 1095.402,
+   "delta": 7.623
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Phase 1 BiS + Eaglehorn",
    "matched": 15,
    "slots": 16,
    "gear": [
     280898,
-    18404,
+    279498,
     280897,
     278962,
     280896,
-    278499,
+    278977,
     280893,
     278308,
     278436,
     280894,
     278433,
-    19325,
-    16022,
+    280212,
+    22321,
     13965,
     278669,
     0,
     13023
    ],
-   "boss": 1100.163,
-   "baseline": 1087.691,
-   "delta": 12.472
+   "boss": 1096.179,
+   "baseline": 1095.402,
+   "delta": 0.777
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "pre-BiS",
    "matched": 16,
@@ -336,11 +348,12 @@
     0,
     19107
    ],
-   "boss": 983.782,
-   "baseline": 1087.691,
-   "delta": -103.909
+   "boss": 978.822,
+   "baseline": 1095.402,
+   "delta": -116.58
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "pre-BiS + Eaglehorn",
    "matched": 15,
@@ -364,71 +377,103 @@
     0,
     13023
    ],
-   "boss": 1006.172,
-   "baseline": 1087.691,
-   "delta": -81.519
+   "boss": 1001.912,
+   "baseline": 1095.402,
+   "delta": -93.49
   },
   {
+   "exact": true,
    "label": "PvP",
    "name": "Phase 1 BiS",
    "matched": 16,
    "slots": 16,
    "gear": [
     280898,
-    18404,
+    279498,
     280897,
     278962,
     280896,
-    278499,
+    278977,
     280893,
     278308,
     278436,
     280894,
     278433,
-    19325,
-    16022,
+    280212,
+    22321,
     13965,
     278669,
     0,
     272594
    ],
-   "boss": 1111.316,
-   "baseline": 1092.337,
-   "delta": 18.979
+   "boss": 1106.746,
+   "baseline": 1106.093,
+   "delta": 0.653
   },
   {
+   "exact": false,
    "label": "PvP",
    "name": "Phase 1 BiS + Eaglehorn",
    "matched": 15,
    "slots": 16,
    "gear": [
     280898,
-    18404,
+    279498,
     280897,
     278962,
     280896,
-    278499,
+    278977,
     280893,
     278308,
     278436,
     280894,
     278433,
-    19325,
-    16022,
+    280212,
+    22321,
     13965,
     278669,
     0,
     13023
    ],
-   "boss": 1100.163,
-   "baseline": 1092.337,
-   "delta": 7.826
+   "boss": 1096.179,
+   "baseline": 1106.093,
+   "delta": -9.914
   }
  ],
  "4": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "True (theoretical) pre-BiS",
+   "matched": 16,
+   "slots": 16,
+   "gear": [
+    252605,
+    22340,
+    272106,
+    13340,
+    252483,
+    226885,
+    15063,
+    272397,
+    15062,
+    13967,
+    272408,
+    19325,
+    13965,
+    22321,
+    250619,
+    0,
+    19107
+   ],
+   "boss": 994.43,
+   "baseline": 1005.371,
+   "delta": -10.941
+  },
+  {
+   "exact": false,
+   "label": "Pre",
+   "name": "True (theoretical) pre-BiS + Eaglehorn",
    "matched": 15,
    "slots": 16,
    "gear": [
@@ -437,7 +482,7 @@
     272106,
     13340,
     252483,
-    19587,
+    226885,
     15063,
     272397,
     15062,
@@ -448,79 +493,53 @@
     22321,
     250619,
     0,
-    19107
+    13023
    ],
-   "boss": 996.891,
-   "baseline": 1010.736,
-   "delta": -13.845
+   "boss": 1004.785,
+   "baseline": 1005.371,
+   "delta": -0.586
   },
   {
+   "exact": false,
    "label": "Pre",
-   "name": "True (theoretical) pre-BiS + Eaglehorn",
+   "name": "Max Mana pre-BiS",
+   "matched": 15,
+   "slots": 16,
+   "gear": [
+    226887,
+    12103,
+    13374,
+    272414,
+    226886,
+    226885,
+    226883,
+    272397,
+    226882,
+    226881,
+    272408,
+    19325,
+    13965,
+    22321,
+    250619,
+    0,
+    19107
+   ],
+   "boss": 953.718,
+   "baseline": 1005.371,
+   "delta": -51.653
+  },
+  {
+   "exact": false,
+   "label": "Pre",
+   "name": "Max Mana pre-BiS + Eaglehorn",
    "matched": 14,
    "slots": 16,
    "gear": [
-    252605,
-    22340,
-    272106,
-    13340,
-    252483,
-    19587,
-    15063,
-    272397,
-    15062,
-    13967,
-    272408,
-    19325,
-    13965,
-    22321,
-    250619,
-    0,
-    13023
-   ],
-   "boss": 1010.736,
-   "baseline": 1010.736,
-   "delta": 0
-  },
-  {
-   "label": "Pre",
-   "name": "Max Mana pre-BiS",
-   "matched": 13,
-   "slots": 16,
-   "gear": [
-    252605,
+    226887,
     12103,
     13374,
     272414,
-    252483,
-    226885,
-    226883,
-    272397,
-    226882,
-    226881,
-    272408,
-    19325,
-    13965,
-    22321,
-    250619,
-    0,
-    19107
-   ],
-   "boss": 969.032,
-   "baseline": 1010.736,
-   "delta": -41.704
-  },
-  {
-   "label": "Pre",
-   "name": "Max Mana pre-BiS + Eaglehorn",
-   "matched": 12,
-   "slots": 16,
-   "gear": [
-    252605,
-    12103,
-    13374,
-    272414,
-    252483,
+    226886,
     226885,
     226883,
     272397,
@@ -534,11 +553,12 @@
     0,
     13023
    ],
-   "boss": 978.775,
-   "baseline": 1010.736,
-   "delta": -31.961
+   "boss": 963.586,
+   "baseline": 1005.371,
+   "delta": -41.785
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Phase 1 BiS",
    "matched": 16,
@@ -562,11 +582,12 @@
     0,
     278957
    ],
-   "boss": 1127.48,
-   "baseline": 1115.004,
-   "delta": 12.476
+   "boss": 1122.292,
+   "baseline": 1122.292,
+   "delta": 0
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Phase 1 BiS + Eaglehorn",
    "matched": 15,
@@ -590,13 +611,43 @@
     0,
     13023
    ],
-   "boss": 1114.91,
-   "baseline": 1115.004,
-   "delta": -0.094
+   "boss": 1109.765,
+   "baseline": 1122.292,
+   "delta": -12.527
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "True (theoretical) pre-BiS",
+   "matched": 16,
+   "slots": 16,
+   "gear": [
+    252605,
+    22340,
+    272106,
+    13340,
+    252483,
+    226885,
+    15063,
+    272397,
+    15062,
+    13967,
+    272408,
+    19325,
+    13965,
+    22321,
+    250619,
+    0,
+    19107
+   ],
+   "boss": 995.525,
+   "baseline": 1122.292,
+   "delta": -126.767
+  },
+  {
+   "exact": false,
+   "label": "Raid",
+   "name": "True (theoretical) pre-BiS + Eaglehorn",
    "matched": 15,
    "slots": 16,
    "gear": [
@@ -605,7 +656,7 @@
     272106,
     13340,
     252483,
-    278499,
+    226885,
     15063,
     272397,
     15062,
@@ -616,51 +667,53 @@
     22321,
     250619,
     0,
-    19107
+    13023
    ],
-   "boss": 1002.852,
-   "baseline": 1115.004,
-   "delta": -112.152
+   "boss": 1005.77,
+   "baseline": 1122.292,
+   "delta": -116.522
   },
   {
+   "exact": false,
    "label": "Raid",
-   "name": "True (theoretical) pre-BiS + Eaglehorn",
+   "name": "Max Mana pre-BiS",
+   "matched": 15,
+   "slots": 16,
+   "gear": [
+    226887,
+    12103,
+    13374,
+    272414,
+    226886,
+    226885,
+    226883,
+    272397,
+    226882,
+    226881,
+    272408,
+    19325,
+    13965,
+    22321,
+    278669,
+    0,
+    19107
+   ],
+   "boss": 959.266,
+   "baseline": 1122.292,
+   "delta": -163.026
+  },
+  {
+   "exact": false,
+   "label": "Raid",
+   "name": "Max Mana pre-BiS + Eaglehorn",
    "matched": 14,
    "slots": 16,
    "gear": [
-    252605,
-    22340,
-    272106,
-    13340,
-    252483,
-    278499,
-    15063,
-    272397,
-    15062,
-    13967,
-    272408,
-    19325,
-    13965,
-    22321,
-    250619,
-    0,
-    13023
-   ],
-   "boss": 1014.539,
-   "baseline": 1115.004,
-   "delta": -100.465
-  },
-  {
-   "label": "Raid",
-   "name": "Max Mana pre-BiS",
-   "matched": 13,
-   "slots": 16,
-   "gear": [
-    278302,
+    226887,
     12103,
     13374,
     272414,
-    278935,
+    226886,
     226885,
     226883,
     272397,
@@ -670,101 +723,76 @@
     19325,
     13965,
     22321,
-    278614,
-    0,
-    19107
-   ],
-   "boss": 967.854,
-   "baseline": 1115.004,
-   "delta": -147.15
-  },
-  {
-   "label": "Raid",
-   "name": "Max Mana pre-BiS + Eaglehorn",
-   "matched": 12,
-   "slots": 16,
-   "gear": [
-    278302,
-    12103,
-    13374,
-    272414,
-    278935,
-    226885,
-    226883,
-    272397,
-    226882,
-    226881,
-    272408,
-    19325,
-    13965,
-    22321,
-    278614,
+    278669,
     0,
     13023
    ],
-   "boss": 981.038,
-   "baseline": 1115.004,
-   "delta": -133.966
+   "boss": 972.02,
+   "baseline": 1122.292,
+   "delta": -150.272
   }
  ],
  "5": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Full Melee Pre-BiS",
-   "matched": 13,
-   "slots": 16,
+   "matched": 17,
+   "slots": 17,
    "gear": [
     252605,
     15411,
-    18686,
+    271956,
     13340,
     252483,
     18375,
     15063,
     272397,
     15062,
-    13967,
+    226881,
     19325,
     13098,
     22321,
     13965,
-    250619,
-    0,
+    1728,
+    18392,
     18323
    ],
-   "boss": 921.691,
-   "baseline": 921.496,
-   "delta": 0.195
+   "boss": 864.813,
+   "baseline": 972.602,
+   "delta": -107.789
   },
   {
+   "exact": false,
    "label": "Pre",
    "name": "Full Melee Pre-BiS + Eaglehorn",
-   "matched": 12,
-   "slots": 16,
+   "matched": 16,
+   "slots": 17,
    "gear": [
     252605,
     15411,
-    18686,
+    271956,
     13340,
     252483,
     18375,
     15063,
     272397,
     15062,
-    13967,
+    226881,
     19325,
     13098,
     22321,
     13965,
-    250619,
-    0,
+    1728,
+    18392,
     13023
    ],
-   "boss": 900.281,
-   "baseline": 921.496,
-   "delta": -21.215
+   "boss": 828.114,
+   "baseline": 972.602,
+   "delta": -144.488
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Melee Weaving Pre-BiS",
    "matched": 16,
@@ -789,10 +817,11 @@
     19107
    ],
    "boss": 972.602,
-   "baseline": 921.496,
-   "delta": 51.106
+   "baseline": 972.602,
+   "delta": 0
   },
   {
+   "exact": false,
    "label": "Pre",
    "name": "Melee Weaving Pre-BiS + Eaglehorn",
    "matched": 15,
@@ -817,14 +846,15 @@
     13023
    ],
    "boss": 889.911,
-   "baseline": 921.496,
-   "delta": -31.585
+   "baseline": 972.602,
+   "delta": -82.691
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Full Melee",
-   "matched": 11,
-   "slots": 16,
+   "matched": 17,
+   "slots": 17,
    "gear": [
     278488,
     279498,
@@ -836,23 +866,24 @@
     278308,
     278436,
     280894,
+    278945,
     278433,
-    19325,
-    13965,
     22321,
-    278614,
-    0,
+    19289,
+    17068,
+    18202,
     278666
    ],
-   "boss": 1050.215,
-   "baseline": 1082.347,
-   "delta": -32.132
+   "boss": 936.915,
+   "baseline": 1078.183,
+   "delta": -141.268
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Full Melee + Eaglehorn",
-   "matched": 10,
-   "slots": 16,
+   "matched": 16,
+   "slots": 17,
    "gear": [
     278488,
     279498,
@@ -864,19 +895,20 @@
     278308,
     278436,
     280894,
+    278945,
     278433,
-    19325,
-    13965,
     22321,
-    278614,
-    0,
+    19289,
+    17068,
+    18202,
     13023
    ],
-   "boss": 997.273,
-   "baseline": 1082.347,
-   "delta": -85.074
+   "boss": 877.563,
+   "baseline": 1078.183,
+   "delta": -200.62
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Melee Weaving",
    "matched": 16,
@@ -900,11 +932,12 @@
     0,
     278957
    ],
-   "boss": 1079.329,
-   "baseline": 1082.347,
-   "delta": -3.018
+   "boss": 1073.91,
+   "baseline": 1078.183,
+   "delta": -4.273
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Melee Weaving + Eaglehorn",
    "matched": 15,
@@ -928,67 +961,70 @@
     0,
     13023
    ],
-   "boss": 995.793,
-   "baseline": 1082.347,
-   "delta": -86.554
+   "boss": 990.978,
+   "baseline": 1078.183,
+   "delta": -87.205
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Full Melee Pre-BiS",
-   "matched": 13,
-   "slots": 16,
+   "matched": 17,
+   "slots": 17,
    "gear": [
     252605,
     15411,
-    280897,
+    271956,
     13340,
     252483,
     18375,
     15063,
     272397,
     15062,
-    280894,
+    226881,
     19325,
     13098,
     22321,
     13965,
-    278614,
-    0,
+    1728,
+    18392,
     18323
    ],
-   "boss": 966.518,
-   "baseline": 1082.347,
-   "delta": -115.829
+   "boss": 845.753,
+   "baseline": 1078.183,
+   "delta": -232.43
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Full Melee Pre-BiS + Eaglehorn",
-   "matched": 12,
-   "slots": 16,
+   "matched": 16,
+   "slots": 17,
    "gear": [
     252605,
     15411,
-    280897,
+    271956,
     13340,
     252483,
     18375,
     15063,
     272397,
     15062,
-    280894,
+    226881,
     19325,
     13098,
     22321,
     13965,
-    278614,
-    0,
+    1728,
+    18392,
     13023
    ],
-   "boss": 935.643,
-   "baseline": 1082.347,
-   "delta": -146.704
+   "boss": 804.021,
+   "baseline": 1078.183,
+   "delta": -274.162
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Melee Weaving Pre-BiS",
    "matched": 16,
@@ -1012,11 +1048,12 @@
     0,
     19107
    ],
-   "boss": 965.952,
-   "baseline": 1082.347,
-   "delta": -116.395
+   "boss": 960.902,
+   "baseline": 1078.183,
+   "delta": -117.281
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Melee Weaving Pre-BiS + Eaglehorn",
    "matched": 15,
@@ -1040,16 +1077,17 @@
     0,
     13023
    ],
-   "boss": 880.904,
-   "baseline": 1082.347,
-   "delta": -201.443
+   "boss": 876.305,
+   "baseline": 1078.183,
+   "delta": -201.878
   }
  ],
  "6": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid BiS",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     226935,
@@ -1070,14 +1108,15 @@
     19315,
     13938
    ],
-   "boss": 829.697,
-   "baseline": 833.003,
-   "delta": -3.306
+   "boss": 826.409,
+   "baseline": 829.703,
+   "delta": -3.294
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Budget Pre-Raid",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     22267,
@@ -1098,14 +1137,15 @@
     0,
     13938
    ],
-   "boss": 765.091,
-   "baseline": 833.003,
-   "delta": -67.912
+   "boss": 761.884,
+   "baseline": 829.703,
+   "delta": -67.819
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid BiS",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     280455,
@@ -1119,21 +1159,22 @@
     278520,
     280452,
     278981,
-    278921,
+    278395,
     272438,
     278304,
     278229,
     0,
     278226
    ],
-   "boss": 898.806,
-   "baseline": 906.601,
-   "delta": -7.795
+   "boss": 897.513,
+   "baseline": 903.21,
+   "delta": -5.697
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid BiS",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     226935,
@@ -1152,16 +1193,17 @@
     22268,
     22383,
     19315,
-    278226
+    13938
    ],
-   "boss": 832.143,
-   "baseline": 906.601,
-   "delta": -74.458
+   "boss": 826.409,
+   "baseline": 903.21,
+   "delta": -76.801
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Budget Pre-Raid",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     22267,
@@ -1180,18 +1222,19 @@
     22268,
     13937,
     0,
-    278226
+    13938
    ],
-   "boss": 768.835,
-   "baseline": 906.601,
-   "delta": -137.766
+   "boss": 761.884,
+   "baseline": 903.21,
+   "delta": -141.326
   }
  ],
  "7": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid Best in Slot",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     226935,
@@ -1212,14 +1255,15 @@
     0,
     13938
    ],
-   "boss": 936.596,
-   "baseline": 934.21,
-   "delta": 2.386
+   "boss": 932.387,
+   "baseline": 932.387,
+   "delta": 0
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Budget Pre-Raid",
-   "matched": 14,
+   "matched": 16,
    "slots": 16,
    "gear": [
     22267,
@@ -1227,7 +1271,7 @@
     18720,
     272411,
     280057,
-    226929,
+    10248,
     18408,
     11662,
     13170,
@@ -1240,42 +1284,44 @@
     0,
     13938
    ],
-   "boss": 876.139,
-   "baseline": 934.21,
-   "delta": -58.071
+   "boss": 869.626,
+   "baseline": 932.387,
+   "delta": -62.761
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid Best in Slot",
-   "matched": 12,
+   "matched": 16,
    "slots": 16,
    "gear": [
     280455,
     278495,
-    280454,
+    278946,
     278270,
     14152,
     279047,
-    280451,
+    278971,
     18405,
     278389,
     280452,
     278981,
-    22339,
+    278395,
     272438,
     278304,
     278229,
     0,
     278226
    ],
-   "boss": 1045.888,
-   "baseline": 1043.794,
-   "delta": 2.094
+   "boss": 1049.792,
+   "baseline": 1041.544,
+   "delta": 8.248
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid Best in Slot",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     226935,
@@ -1294,16 +1340,17 @@
     13968,
     944,
     0,
-    278226
+    13938
    ],
-   "boss": 938.71,
-   "baseline": 1043.794,
-   "delta": -105.084
+   "boss": 932.387,
+   "baseline": 1041.544,
+   "delta": -109.157
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Budget Pre-Raid",
-   "matched": 14,
+   "matched": 16,
    "slots": 16,
    "gear": [
     22267,
@@ -1311,7 +1358,7 @@
     18720,
     272411,
     280057,
-    279047,
+    10248,
     18408,
     11662,
     13170,
@@ -1322,18 +1369,19 @@
     13968,
     22335,
     0,
-    278226
+    13938
    ],
-   "boss": 892.282,
-   "baseline": 1043.794,
-   "delta": -151.512
+   "boss": 869.626,
+   "baseline": 1041.544,
+   "delta": -171.918
   }
  ],
  "8": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid Best in Slot",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     226935,
@@ -1354,14 +1402,15 @@
     0,
     19108
    ],
-   "boss": 902.932,
-   "baseline": 909.157,
-   "delta": -6.225
+   "boss": 898.757,
+   "baseline": 904.973,
+   "delta": -6.216
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Best for Budgeted Time",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     22267,
@@ -1380,16 +1429,17 @@
     272438,
     13964,
     22253,
-    19108
+    13938
    ],
-   "boss": 760.587,
-   "baseline": 909.157,
-   "delta": -148.57
+   "boss": 754.467,
+   "baseline": 904.973,
+   "delta": -150.506
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid Best in Slot",
-   "matched": 11,
+   "matched": 16,
    "slots": 16,
    "gear": [
     280455,
@@ -1402,22 +1452,23 @@
     18405,
     280453,
     280452,
+    275982,
     278981,
-    22339,
     272438,
-    12930,
-    278229,
+    278304,
+    228166,
     0,
     278226
    ],
-   "boss": 1000.953,
-   "baseline": 979.584,
-   "delta": 21.369
+   "boss": 1006.564,
+   "baseline": 996.493,
+   "delta": 10.071
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid Best in Slot",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     226935,
@@ -1436,16 +1487,17 @@
     272438,
     944,
     0,
-    278226
+    19108
    ],
-   "boss": 908.556,
-   "baseline": 979.584,
-   "delta": -71.028
+   "boss": 905.171,
+   "baseline": 996.493,
+   "delta": -91.322
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Best for Budgeted Time",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     22267,
@@ -1464,15 +1516,16 @@
     272438,
     13964,
     22253,
-    278226
+    13938
    ],
-   "boss": 781.685,
-   "baseline": 979.584,
-   "delta": -197.899
+   "boss": 775.429,
+   "baseline": 996.493,
+   "delta": -221.064
   }
  ],
  "9": [
   {
+   "exact": false,
    "label": "Pre",
    "name": "Pre-raid slot alternatives",
    "matched": 15,
@@ -1485,7 +1538,7 @@
     280027,
     13969,
     18527,
-    272405,
+    14553,
     250600,
     226983,
     16058,
@@ -1496,14 +1549,15 @@
     0,
     279248
    ],
-   "boss": 591.884,
-   "baseline": 630.252,
-   "delta": -38.368
+   "boss": 596.507,
+   "baseline": 629.064,
+   "delta": -32.557
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Set 1",
-   "matched": 14,
+   "matched": 16,
    "slots": 17,
    "gear": [
     226981,
@@ -1517,18 +1571,19 @@
     280933,
     280932,
     280213,
-    278498,
+    275983,
     272439,
     18472,
     278551,
     279262,
-    272436
+    279248
    ],
-   "boss": 679.978,
-   "baseline": 712.065,
-   "delta": -32.087
+   "boss": 677.991,
+   "baseline": 710.209,
+   "delta": -32.218
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Pre-raid slot alternatives",
    "matched": 15,
@@ -1541,7 +1596,7 @@
     280027,
     13969,
     18527,
-    272405,
+    14553,
     250600,
     279496,
     16058,
@@ -1552,14 +1607,15 @@
     0,
     279248
    ],
-   "boss": 581.855,
-   "baseline": 712.065,
-   "delta": -130.21
+   "boss": 586.849,
+   "baseline": 710.209,
+   "delta": -123.36
   },
   {
+   "exact": false,
    "label": "PvP",
    "name": "Set 1",
-   "matched": 14,
+   "matched": 16,
    "slots": 17,
    "gear": [
     226981,
@@ -1573,23 +1629,24 @@
     280933,
     280932,
     280213,
-    278498,
+    275983,
     272439,
     18472,
     278551,
     279262,
-    272436
+    279248
    ],
-   "boss": 679.978,
-   "baseline": 712.065,
-   "delta": -32.087
+   "boss": 677.991,
+   "baseline": 710.209,
+   "delta": -32.218
   }
  ],
  "10": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid BIS",
-   "matched": 15,
+   "matched": 17,
    "slots": 17,
    "gear": [
     250597,
@@ -1604,20 +1661,21 @@
     14621,
     272409,
     10795,
-    22268,
+    14557,
     272440,
     22383,
     19321,
     23203
    ],
-   "boss": 1548.948,
-   "baseline": 1767.828,
-   "delta": -218.88
+   "boss": 1541.07,
+   "baseline": 1767.829,
+   "delta": -226.759
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Budget Pre-Raid",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     276071,
@@ -1636,16 +1694,17 @@
     272440,
     22332,
     12602,
-    23203
+    272435
    ],
-   "boss": 1481.002,
-   "baseline": 1767.828,
-   "delta": -286.826
+   "boss": 1460.294,
+   "baseline": 1767.829,
+   "delta": -307.535
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Defensive/Balanced",
-   "matched": 14,
+   "matched": 17,
    "slots": 17,
    "gear": [
     280937,
@@ -1653,12 +1712,12 @@
     278297,
     278446,
     280941,
-    226985,
+    278507,
     278418,
     278240,
     280940,
     280939,
-    22339,
+    275984,
     278426,
     272438,
     278208,
@@ -1666,14 +1725,15 @@
     278216,
     23203
    ],
-   "boss": 1801.446,
-   "baseline": 1770.244,
-   "delta": 31.202
+   "boss": 1818.548,
+   "baseline": 1903.906,
+   "delta": -85.358
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Shieldsworn Offensive",
-   "matched": 15,
+   "matched": 17,
    "slots": 17,
    "gear": [
     278432,
@@ -1681,11 +1741,11 @@
     278526,
     278539,
     280928,
-    226985,
+    278507,
     280925,
     278424,
     278486,
-    226991,
+    278974,
     278981,
     278921,
     22321,
@@ -1694,14 +1754,15 @@
     278216,
     272435
    ],
-   "boss": 1893.036,
-   "baseline": 1770.244,
-   "delta": 122.792
+   "boss": 1953.833,
+   "baseline": 1903.906,
+   "delta": 49.927
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Shockprot Offensive",
-   "matched": 12,
+   "matched": 16,
    "slots": 17,
    "gear": [
     278432,
@@ -1709,27 +1770,28 @@
     278526,
     278539,
     278500,
-    226985,
+    278507,
     278277,
     278424,
     226988,
-    226991,
-    22339,
+    278974,
+    275982,
     278921,
     20512,
     272438,
     22383,
     278216,
-    23203
+    272435
    ],
-   "boss": 1903.906,
-   "baseline": 1770.244,
-   "delta": 133.662
+   "boss": 1928.04,
+   "baseline": 1903.906,
+   "delta": 24.134
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid BIS",
-   "matched": 15,
+   "matched": 17,
    "slots": 17,
    "gear": [
     250597,
@@ -1744,20 +1806,21 @@
     14621,
     272409,
     10795,
-    278939,
+    14557,
     272440,
     22383,
     19321,
     23203
    ],
-   "boss": 1539.753,
-   "baseline": 1770.244,
-   "delta": -230.491
+   "boss": 1538.484,
+   "baseline": 1903.906,
+   "delta": -365.422
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Budget Pre-Raid",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     276071,
@@ -1776,16 +1839,17 @@
     272440,
     22332,
     12602,
-    23203
+    272435
    ],
-   "boss": 1473.567,
-   "baseline": 1770.244,
-   "delta": -296.677
+   "boss": 1449.632,
+   "baseline": 1903.906,
+   "delta": -454.274
   },
   {
+   "exact": true,
    "label": "PvP",
    "name": "Shockprot Offensive",
-   "matched": 13,
+   "matched": 17,
    "slots": 17,
    "gear": [
     278432,
@@ -1793,29 +1857,30 @@
     278526,
     278539,
     278500,
-    226985,
+    278507,
     278277,
     278424,
     22753,
-    226991,
-    22339,
+    278974,
+    275982,
     278921,
     20512,
     272438,
     22383,
     278216,
-    23203
+    272435
    ],
-   "boss": 1965.92,
-   "baseline": 1770.244,
-   "delta": 195.676
+   "boss": 1991.025,
+   "baseline": 1965.92,
+   "delta": 25.105
   }
  ],
  "11": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid: 6pc - UW",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     12640,
@@ -1841,9 +1906,10 @@
    "delta": -55.464
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid: 4pc - UW",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     12640,
@@ -1869,9 +1935,10 @@
    "delta": -74.655
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid: Shockadin",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     250599,
@@ -1897,9 +1964,10 @@
    "delta": -68.026
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Best in Slot (UW)",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     278488,
@@ -1918,25 +1986,26 @@
     22321,
     278217,
     0,
-    23203
+    272435
    ],
-   "boss": 919.195,
-   "baseline": 904.821,
-   "delta": 14.374
+   "boss": 912.833,
+   "baseline": 919.195,
+   "delta": -6.362
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Best in Slot (Shockadin)",
-   "matched": 13,
+   "matched": 16,
    "slots": 16,
    "gear": [
     278488,
     278495,
-    226969,
+    278946,
     278539,
     278935,
     279494,
-    226975,
+    279503,
     279497,
     278932,
     278459,
@@ -1946,16 +2015,17 @@
     22321,
     278217,
     0,
-    23203
+    272435
    ],
-   "boss": 899.992,
-   "baseline": 904.821,
-   "delta": -4.829
+   "boss": 901.137,
+   "baseline": 919.195,
+   "delta": -18.058
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid: 6pc - UW",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     12640,
@@ -1977,13 +2047,14 @@
     23203
    ],
    "boss": 842.284,
-   "baseline": 904.821,
-   "delta": -62.537
+   "baseline": 919.195,
+   "delta": -76.911
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid: 4pc - UW",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     12640,
@@ -2005,13 +2076,14 @@
     23203
    ],
    "boss": 823.395,
-   "baseline": 904.821,
-   "delta": -81.426
+   "baseline": 919.195,
+   "delta": -95.8
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid: Shockadin",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     250599,
@@ -2033,12 +2105,13 @@
     23203
    ],
    "boss": 829.613,
-   "baseline": 904.821,
-   "delta": -75.208
+   "baseline": 919.195,
+   "delta": -89.582
   }
  ],
  "12": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Spendy Pre-raid BiS",
    "matched": 17,
@@ -2062,11 +2135,12 @@
     15805,
     22254
    ],
-   "boss": 422.248,
-   "baseline": 491.545,
-   "delta": -69.297
+   "boss": 420.644,
+   "baseline": 489.176,
+   "delta": -68.532
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Budget Pre-raid BiS",
    "matched": 17,
@@ -2090,15 +2164,16 @@
     15805,
     22254
    ],
-   "boss": 368.275,
-   "baseline": 491.545,
-   "delta": -123.27
+   "boss": 366.477,
+   "baseline": 489.176,
+   "delta": -122.699
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Best in Slot",
-   "matched": 10,
-   "slots": 16,
+   "matched": 17,
+   "slots": 17,
    "gear": [
     278318,
     18723,
@@ -2110,19 +2185,20 @@
     278272,
     280915,
     280914,
+    275983,
     278519,
-    278498,
-    11832,
-    272061,
-    278664,
-    0,
-    22254
+    19288,
+    272439,
+    278551,
+    15805,
+    279246
    ],
-   "boss": 513.898,
-   "baseline": 512.806,
-   "delta": 1.092
+   "boss": 465.528,
+   "baseline": 511.974,
+   "delta": -46.446
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Spendy Pre-raid BiS",
    "matched": 17,
@@ -2146,11 +2222,12 @@
     15805,
     22254
    ],
-   "boss": 421.944,
-   "baseline": 512.806,
-   "delta": -90.862
+   "boss": 420.202,
+   "baseline": 511.974,
+   "delta": -91.772
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Budget Pre-raid BiS",
    "matched": 17,
@@ -2174,20 +2251,21 @@
     15805,
     22254
    ],
-   "boss": 367.797,
-   "baseline": 512.806,
-   "delta": -145.009
+   "boss": 365.943,
+   "baseline": 511.974,
+   "delta": -146.031
   }
  ],
  "13": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid BiS",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     226947,
-    18723,
+    1443,
     226951,
     18510,
     14154,
@@ -2204,46 +2282,48 @@
     15805,
     22254
    ],
-   "boss": 929.017,
-   "baseline": 977.19,
-   "delta": -48.173
+   "boss": 932.684,
+   "baseline": 974.059,
+   "delta": -41.375
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid BiS",
-   "matched": 13,
+   "matched": 17,
    "slots": 17,
    "gear": [
     278318,
-    18723,
+    1443,
     280917,
     278317,
     14154,
     278505,
     280913,
     278272,
-    280915,
+    278448,
     278455,
     278498,
-    278519,
+    275983,
     19288,
     11832,
     278223,
     15805,
-    278305
+    279246
    ],
-   "boss": 1008.27,
-   "baseline": 1077.621,
-   "delta": -69.351
+   "boss": 1028.115,
+   "baseline": 1074.311,
+   "delta": -46.196
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid BiS",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     226947,
-    18723,
+    1443,
     226951,
     18510,
     14154,
@@ -2260,13 +2340,14 @@
     15805,
     22254
    ],
-   "boss": 931.932,
-   "baseline": 1077.621,
-   "delta": -145.689
+   "boss": 930.449,
+   "baseline": 1074.311,
+   "delta": -143.862
   }
  ],
  "14": [
   {
+   "exact": false,
    "label": "Pre",
    "name": "Pre-Raid Best-in-Slot",
    "matched": 13,
@@ -2290,19 +2371,20 @@
     0,
     13396
    ],
-   "boss": 870.559,
-   "baseline": 920.735,
-   "delta": -50.176
+   "boss": 918.865,
+   "baseline": 917.342,
+   "delta": 1.523
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid Budget Set",
-   "matched": 13,
-   "slots": 16,
+   "matched": 17,
+   "slots": 17,
    "gear": [
     22267,
     22403,
-    226955,
+    14112,
     272411,
     14136,
     18497,
@@ -2314,46 +2396,48 @@
     22433,
     272438,
     13968,
-    20069,
-    0,
+    18372,
+    18316,
     13396
    ],
-   "boss": 898.217,
-   "baseline": 920.735,
-   "delta": -22.518
+   "boss": 852.981,
+   "baseline": 917.342,
+   "delta": -64.361
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid Best-in-Slot",
-   "matched": 13,
+   "matched": 16,
    "slots": 16,
    "gear": [
     278615,
     278546,
-    280923,
+    278946,
     278270,
     278236,
     278210,
-    14146,
+    278971,
     18405,
     279495,
     278463,
     278981,
-    21563,
+    275982,
     272438,
     278304,
     278229,
     0,
     278226
    ],
-   "boss": 1000.264,
-   "baseline": 987.989,
-   "delta": 12.275
+   "boss": 1019.073,
+   "baseline": 996.669,
+   "delta": 22.404
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Pre-Raid Best-in-Slot",
-   "matched": 13,
+   "matched": 12,
    "slots": 16,
    "gear": [
     22267,
@@ -2369,24 +2453,25 @@
     278981,
     21563,
     272438,
-    13968,
-    228166,
+    278304,
+    278229,
     0,
     13396
    ],
-   "boss": 887.877,
-   "baseline": 987.989,
-   "delta": -100.112
+   "boss": 939.037,
+   "baseline": 996.669,
+   "delta": -57.632
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid Budget Set",
-   "matched": 13,
-   "slots": 16,
+   "matched": 17,
+   "slots": 17,
    "gear": [
     22267,
     22403,
-    280923,
+    14112,
     272411,
     14136,
     18497,
@@ -2398,20 +2483,21 @@
     22433,
     272438,
     13968,
-    228166,
-    0,
-    278226
+    18372,
+    18316,
+    13396
    ],
-   "boss": 899.331,
-   "baseline": 987.989,
-   "delta": -88.658
+   "boss": 852.981,
+   "baseline": 996.669,
+   "delta": -143.688
   }
  ],
  "15": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid Best in Slot",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     226829,
@@ -2432,14 +2518,15 @@
     18392,
     18323
    ],
-   "boss": 1087.898,
-   "baseline": 1083.967,
-   "delta": 3.931
+   "boss": 1083.42,
+   "baseline": 1083.42,
+   "delta": 0
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid Best in Slot",
-   "matched": 14,
+   "matched": 17,
    "slots": 17,
    "gear": [
     278488,
@@ -2453,21 +2540,22 @@
     280872,
     280878,
     280212,
-    278433,
+    278945,
     22321,
     19289,
-    278670,
+    278461,
     12590,
-    278666
+    278260
    ],
-   "boss": 1175.886,
-   "baseline": 1144.496,
-   "delta": 31.39
+   "boss": 1194.388,
+   "baseline": 1171.536,
+   "delta": 22.852
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid Best in Slot",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     226829,
@@ -2486,18 +2574,19 @@
     22321,
     12590,
     18392,
-    278666
+    18323
    ],
-   "boss": 1091.512,
-   "baseline": 1144.496,
-   "delta": -52.984
+   "boss": 1083.42,
+   "baseline": 1171.536,
+   "delta": -88.116
   }
  ],
  "16": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid Best in Slot",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     226829,
@@ -2516,16 +2605,17 @@
     22321,
     22384,
     871,
-    12653
+    18323
    ],
-   "boss": 1042.058,
-   "baseline": 1036.004,
-   "delta": 6.054
+   "boss": 1041.108,
+   "baseline": 1037.004,
+   "delta": 4.104
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid Best in Slot",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     278488,
@@ -2546,14 +2636,15 @@
     278218,
     278666
    ],
-   "boss": 1172.021,
-   "baseline": 1124.459,
-   "delta": 47.562
+   "boss": 1166.593,
+   "baseline": 1166.593,
+   "delta": 0
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid Best in Slot",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     226829,
@@ -2572,18 +2663,19 @@
     22321,
     22384,
     871,
-    278666
+    18323
    ],
-   "boss": 1047.851,
-   "baseline": 1124.459,
-   "delta": -76.608
+   "boss": 1041.108,
+   "baseline": 1166.593,
+   "delta": -125.485
   }
  ],
  "17": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid Best in Slot",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     226829,
@@ -2602,16 +2694,17 @@
     22321,
     22384,
     871,
-    12653
+    18323
    ],
-   "boss": 1183.287,
-   "baseline": 1180.075,
-   "delta": 3.212
+   "boss": 1164.509,
+   "baseline": 1166.259,
+   "delta": -1.75
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid Best in Slot",
-   "matched": 12,
+   "matched": 17,
    "slots": 17,
    "gear": [
     278488,
@@ -2624,22 +2717,23 @@
     278308,
     280872,
     280878,
-    278433,
     280212,
-    272437,
+    278945,
     22321,
+    19289,
     17068,
-    286613,
+    18202,
     278260
    ],
-   "boss": 1272.83,
-   "baseline": 1258.995,
-   "delta": 13.835
+   "boss": 1289.059,
+   "baseline": 1267.26,
+   "delta": 21.799
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid Best in Slot",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     226829,
@@ -2658,15 +2752,16 @@
     22321,
     22384,
     871,
-    278666
+    18323
    ],
-   "boss": 1187.394,
-   "baseline": 1258.995,
-   "delta": -71.601
+   "boss": 1176.948,
+   "baseline": 1267.26,
+   "delta": -90.312
   }
  ],
  "18": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "True Pre-Raid BiS",
    "matched": 16,
@@ -2690,14 +2785,15 @@
     0,
     23199
    ],
-   "boss": 898.287,
-   "baseline": 897.884,
-   "delta": 0.403
+   "boss": 894.467,
+   "baseline": 894.467,
+   "delta": 0
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "More Approachable",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     22267,
@@ -2705,7 +2801,7 @@
     15067,
     272411,
     15066,
-    227001,
+    10265,
     20133,
     11662,
     252486,
@@ -2718,14 +2814,15 @@
     0,
     23199
    ],
-   "boss": 862.229,
-   "baseline": 897.884,
-   "delta": -35.655
+   "boss": 862.146,
+   "baseline": 894.467,
+   "delta": -32.321
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Tier 1 BiS",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     278457,
@@ -2739,18 +2836,19 @@
     278414,
     278301,
     278981,
-    22339,
+    278395,
     272438,
     278304,
     278209,
     278658,
     23199
    ],
-   "boss": 983.721,
-   "baseline": 991.13,
-   "delta": -7.409
+   "boss": 982.919,
+   "baseline": 987.075,
+   "delta": -4.156
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "True Pre-Raid BiS",
    "matched": 16,
@@ -2774,14 +2872,15 @@
     0,
     23199
    ],
-   "boss": 898.287,
-   "baseline": 991.13,
-   "delta": -92.843
+   "boss": 894.467,
+   "baseline": 987.075,
+   "delta": -92.608
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "More Approachable",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     22267,
@@ -2789,7 +2888,7 @@
     15067,
     272411,
     15066,
-    279494,
+    10265,
     20133,
     11662,
     252486,
@@ -2802,13 +2901,14 @@
     0,
     23199
    ],
-   "boss": 877.735,
-   "baseline": 991.13,
-   "delta": -113.395
+   "boss": 862.146,
+   "baseline": 987.075,
+   "delta": -124.929
   }
  ],
  "19": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid BiS",
    "matched": 16,
@@ -2832,11 +2932,12 @@
     0,
     272432
    ],
-   "boss": 1040.33,
-   "baseline": 1046.371,
-   "delta": -6.041
+   "boss": 1037.505,
+   "baseline": 1042.217,
+   "delta": -4.712
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid BiS",
    "matched": 16,
@@ -2860,14 +2961,15 @@
     0,
     272432
    ],
-   "boss": 1040.33,
-   "baseline": 1094.38,
-   "delta": -54.05
+   "boss": 1037.505,
+   "baseline": 1168.375,
+   "delta": -130.87
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid BiS Alliance",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     278488,
@@ -2888,14 +2990,15 @@
     0,
     272432
    ],
-   "boss": 1171.202,
-   "baseline": 1094.38,
-   "delta": 76.822
+   "boss": 1168.375,
+   "baseline": 1168.375,
+   "delta": 0
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid BiS Horde",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     278488,
@@ -2916,16 +3019,17 @@
     0,
     272432
    ],
-   "boss": 1171.399,
-   "baseline": 1094.38,
-   "delta": 77.019
+   "boss": 1166.97,
+   "baseline": 1168.375,
+   "delta": -1.405
   }
  ],
  "20": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     252561,
@@ -2935,7 +3039,7 @@
     13346,
     13969,
     12554,
-    18391,
+    14553,
     18386,
     274217,
     22334,
@@ -2946,42 +3050,44 @@
     19312,
     249398
    ],
-   "boss": 1340.873,
-   "baseline": 1340.248,
-   "delta": 0.625
+   "boss": 1349.648,
+   "baseline": 1335.14,
+   "delta": 14.508
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Phase 1 BiS",
-   "matched": 12,
+   "matched": 16,
    "slots": 16,
    "gear": [
-    252561,
-    18723,
+    278940,
+    278913,
     278481,
     278317,
     278422,
     278505,
     278947,
     278272,
-    12945,
+    278408,
     278522,
     278498,
-    22334,
+    275983,
     272439,
     11819,
     278664,
     0,
     249398
    ],
-   "boss": 1536.307,
-   "baseline": 1567.023,
-   "delta": -30.716
+   "boss": 1602.979,
+   "baseline": 1561.055,
+   "delta": 41.924
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     252561,
@@ -2991,7 +3097,7 @@
     13346,
     13969,
     12554,
-    278272,
+    14553,
     18386,
     274217,
     22334,
@@ -3002,16 +3108,17 @@
     19312,
     249398
    ],
-   "boss": 1371.052,
-   "baseline": 1567.023,
-   "delta": -195.971
+   "boss": 1346.24,
+   "baseline": 1561.055,
+   "delta": -214.815
   }
  ],
  "21": [
   {
+   "exact": false,
    "label": "Pre",
    "name": "Pre-raid Technical",
-   "matched": 12,
+   "matched": 13,
    "slots": 16,
    "gear": [
     22267,
@@ -3032,19 +3139,20 @@
     0,
     13396
    ],
-   "boss": 908.545,
-   "baseline": 925.871,
-   "delta": -17.326
+   "boss": 927.949,
+   "baseline": 920.903,
+   "delta": 7.046
   },
   {
+   "exact": false,
    "label": "Pre",
    "name": "Pre-raid Realistic",
-   "matched": 11,
+   "matched": 13,
    "slots": 16,
    "gear": [
     22267,
     18691,
-    19050,
+    14112,
     272411,
     14136,
     18497,
@@ -3060,42 +3168,44 @@
     0,
     13396
    ],
-   "boss": 910.149,
-   "baseline": 925.871,
-   "delta": -15.722
+   "boss": 901.343,
+   "baseline": 920.903,
+   "delta": -19.56
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid BiS",
-   "matched": 12,
+   "matched": 16,
    "slots": 16,
    "gear": [
     278280,
     278495,
-    280882,
+    278946,
     278539,
     14153,
     19595,
-    278413,
+    278971,
     18405,
     279495,
     278463,
     278981,
-    278921,
+    275982,
     18467,
     272438,
     278229,
     0,
     278226
    ],
-   "boss": 1026.657,
-   "baseline": 1019.475,
-   "delta": 7.182
+   "boss": 1040.353,
+   "baseline": 1021.505,
+   "delta": 18.848
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Demonheart Set",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     280887,
@@ -3109,21 +3219,22 @@
     279495,
     280889,
     278981,
-    278921,
+    275982,
     18467,
     272438,
     278229,
     0,
     278226
    ],
-   "boss": 1000.24,
-   "baseline": 1019.475,
-   "delta": -19.235
+   "boss": 999.941,
+   "baseline": 1021.505,
+   "delta": -21.564
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Pre-raid Technical",
-   "matched": 14,
+   "matched": 15,
    "slots": 16,
    "gear": [
     22267,
@@ -3142,21 +3253,22 @@
     18467,
     20220,
     0,
-    278226
+    13396
    ],
-   "boss": 916.718,
-   "baseline": 1019.475,
-   "delta": -102.757
+   "boss": 933.288,
+   "baseline": 1021.505,
+   "delta": -88.217
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Pre-raid Realistic",
-   "matched": 13,
+   "matched": 15,
    "slots": 16,
    "gear": [
     22267,
     18691,
-    280882,
+    14112,
     272411,
     14136,
     18497,
@@ -3170,18 +3282,19 @@
     18467,
     18534,
     0,
-    278226
+    13396
    ],
-   "boss": 906.247,
-   "baseline": 1019.475,
-   "delta": -113.228
+   "boss": 888.05,
+   "baseline": 1021.505,
+   "delta": -133.455
   }
  ],
  "22": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Shadow Pre-raid Technical",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     22267,
@@ -3200,16 +3313,17 @@
     13968,
     22383,
     13353,
-    13938
+    13396
    ],
-   "boss": 857.103,
-   "baseline": 873.458,
-   "delta": -16.355
+   "boss": 846.512,
+   "baseline": 870.844,
+   "delta": -24.332
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Shadow Pre-raid Realistic",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     22267,
@@ -3228,16 +3342,17 @@
     13968,
     18372,
     13353,
-    13938
+    13396
    ],
-   "boss": 806.64,
-   "baseline": 873.458,
-   "delta": -66.818
+   "boss": 804.418,
+   "baseline": 870.844,
+   "delta": -66.426
   },
   {
+   "exact": false,
    "label": "Pre",
    "name": "Fire Pre-raid Technical",
-   "matched": 12,
+   "matched": 14,
    "slots": 16,
    "gear": [
     22267,
@@ -3246,7 +3361,7 @@
     272411,
     14153,
     19595,
-    18407,
+    226911,
     18405,
     22342,
     11822,
@@ -3258,14 +3373,15 @@
     0,
     13938
    ],
-   "boss": 875.053,
-   "baseline": 873.458,
-   "delta": 1.595
+   "boss": 870.705,
+   "baseline": 870.844,
+   "delta": -0.139
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Fire Pre-raid Realistic",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     22267,
@@ -3286,42 +3402,44 @@
     0,
     13938
    ],
-   "boss": 817.973,
-   "baseline": 873.458,
-   "delta": -55.485
+   "boss": 813.736,
+   "baseline": 870.844,
+   "delta": -57.108
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Shadow Raid BiS",
-   "matched": 14,
+   "matched": 17,
    "slots": 17,
    "gear": [
     280887,
     278495,
-    280882,
+    278946,
     278539,
     280883,
     278210,
-    280888,
+    278971,
     18405,
     279495,
     278463,
     278981,
-    22339,
+    278395,
     278304,
     272438,
     278221,
     17067,
     278226
    ],
-   "boss": 971.223,
-   "baseline": 976.759,
-   "delta": -5.536
+   "boss": 981.007,
+   "baseline": 971.942,
+   "delta": 9.065
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Shadow Pre-raid Technical",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     22267,
@@ -3340,16 +3458,17 @@
     13968,
     22383,
     13353,
-    278226
+    13396
    ],
-   "boss": 855.248,
-   "baseline": 976.759,
-   "delta": -121.511
+   "boss": 846.512,
+   "baseline": 971.942,
+   "delta": -125.43
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Shadow Pre-raid Realistic",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     22267,
@@ -3368,44 +3487,46 @@
     13968,
     18372,
     13353,
-    278226
+    13396
    ],
-   "boss": 809.713,
-   "baseline": 976.759,
-   "delta": -167.046
+   "boss": 804.418,
+   "baseline": 971.942,
+   "delta": -167.524
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Fire Raid BiS",
-   "matched": 10,
+   "matched": 16,
    "slots": 16,
    "gear": [
     280887,
     278495,
-    280882,
+    278946,
     278270,
     280883,
     279047,
-    280888,
+    278971,
     18405,
     280886,
     280889,
+    278395,
     278981,
-    22339,
+    278304,
     272438,
-    13213,
     278229,
     0,
     278226
    ],
-   "boss": 964.027,
-   "baseline": 976.759,
-   "delta": -12.732
+   "boss": 984.976,
+   "baseline": 971.942,
+   "delta": 13.034
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Fire Pre-raid Technical",
-   "matched": 12,
+   "matched": 14,
    "slots": 16,
    "gear": [
     22267,
@@ -3414,7 +3535,7 @@
     272411,
     14153,
     19595,
-    280888,
+    226911,
     18405,
     280886,
     11822,
@@ -3424,16 +3545,17 @@
     18467,
     278229,
     0,
-    278226
+    13938
    ],
-   "boss": 914.363,
-   "baseline": 976.759,
-   "delta": -62.396
+   "boss": 897.2,
+   "baseline": 971.942,
+   "delta": -74.742
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Fire Pre-raid Realistic",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     22267,
@@ -3452,16 +3574,17 @@
     18467,
     280082,
     0,
-    278226
+    13938
    ],
-   "boss": 819.687,
-   "baseline": 976.759,
-   "delta": -157.072
+   "boss": 813.736,
+   "baseline": 971.942,
+   "delta": -158.206
   },
   {
+   "exact": false,
    "label": "PvP",
    "name": "Fire Pre-raid Technical",
-   "matched": 12,
+   "matched": 14,
    "slots": 16,
    "gear": [
     22267,
@@ -3470,7 +3593,7 @@
     272411,
     14153,
     19595,
-    280888,
+    226911,
     18405,
     280886,
     11822,
@@ -3480,15 +3603,16 @@
     18467,
     278229,
     0,
-    278226
+    13938
    ],
-   "boss": 914.363,
-   "baseline": 976.759,
-   "delta": -62.396
+   "boss": 897.2,
+   "baseline": 971.942,
+   "delta": -74.742
   }
  ],
  "23": [
   {
+   "exact": false,
    "label": "Pre",
    "name": "Pre-raid Technical",
    "matched": 12,
@@ -3512,14 +3636,15 @@
     0,
     13938
    ],
-   "boss": 852.206,
-   "baseline": 852.703,
-   "delta": -0.497
+   "boss": 847.994,
+   "baseline": 848.404,
+   "delta": -0.41
   },
   {
+   "exact": false,
    "label": "Pre",
    "name": "Pre-raid Realistic",
-   "matched": 12,
+   "matched": 13,
    "slots": 16,
    "gear": [
     22267,
@@ -3540,14 +3665,15 @@
     0,
     13938
    ],
-   "boss": 824.65,
-   "baseline": 852.703,
-   "delta": -28.053
+   "boss": 820.464,
+   "baseline": 848.404,
+   "delta": -27.94
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Raid BiS",
-   "matched": 10,
+   "matched": 16,
    "slots": 16,
    "gear": [
     280887,
@@ -3556,23 +3682,24 @@
     278270,
     280883,
     279047,
-    280888,
+    278971,
     18405,
     280886,
     280889,
+    275982,
     278981,
-    22339,
-    272438,
     18467,
+    272438,
     278229,
     0,
     278226
    ],
-   "boss": 963.259,
-   "baseline": 965.36,
-   "delta": -2.101
+   "boss": 979.038,
+   "baseline": 960.576,
+   "delta": 18.462
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Pre-raid Technical",
    "matched": 13,
@@ -3596,14 +3723,15 @@
     0,
     13938
    ],
-   "boss": 891.508,
-   "baseline": 965.36,
-   "delta": -73.852
+   "boss": 887.104,
+   "baseline": 960.576,
+   "delta": -73.472
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Pre-raid Realistic",
-   "matched": 14,
+   "matched": 15,
    "slots": 16,
    "gear": [
     22267,
@@ -3622,13 +3750,14 @@
     18467,
     944,
     0,
-    278226
+    13938
    ],
-   "boss": 840.084,
-   "baseline": 965.36,
-   "delta": -125.276
+   "boss": 832.03,
+   "baseline": 960.576,
+   "delta": -128.546
   },
   {
+   "exact": false,
    "label": "PvP",
    "name": "Pre-raid Technical",
    "matched": 13,
@@ -3652,16 +3781,17 @@
     0,
     13938
    ],
-   "boss": 891.508,
-   "baseline": 965.36,
-   "delta": -73.852
+   "boss": 887.104,
+   "baseline": 960.576,
+   "delta": -73.472
   }
  ],
  "24": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre-Raid",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     12640,
@@ -3682,21 +3812,22 @@
     0,
     19107
    ],
-   "boss": 1089.391,
-   "baseline": 1095.715,
-   "delta": -6.324
+   "boss": 1084.386,
+   "baseline": 1090.683,
+   "delta": -6.297
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Raid BiS",
-   "matched": 14,
+   "matched": 15,
    "slots": 16,
    "gear": [
     278488,
     279498,
     273946,
     18204,
-    278509,
+    278452,
     278977,
     278537,
     278308,
@@ -3710,14 +3841,15 @@
     0,
     278666
    ],
-   "boss": 1185.82,
-   "baseline": 1201.721,
-   "delta": -15.901
+   "boss": 1193.372,
+   "baseline": 1198.255,
+   "delta": -4.883
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre-Raid",
-   "matched": 15,
+   "matched": 16,
    "slots": 16,
    "gear": [
     12640,
@@ -3736,23 +3868,24 @@
     13965,
     647,
     0,
-    278666
+    19107
    ],
-   "boss": 1082.832,
-   "baseline": 1201.721,
-   "delta": -118.889
+   "boss": 1084.386,
+   "baseline": 1198.255,
+   "delta": -113.869
   },
   {
+   "exact": false,
    "label": "PvP",
    "name": "Raid BiS",
-   "matched": 14,
+   "matched": 15,
    "slots": 16,
    "gear": [
     278488,
     279498,
     273946,
     18204,
-    278509,
+    278452,
     278977,
     278537,
     278308,
@@ -3766,16 +3899,17 @@
     0,
     278666
    ],
-   "boss": 1200.57,
-   "baseline": 1220.422,
-   "delta": -19.852
+   "boss": 1208.35,
+   "baseline": 1216.288,
+   "delta": -7.938
   }
  ],
  "25": [
   {
+   "exact": true,
    "label": "Pre",
    "name": "Pre Raid BiS",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     12640,
@@ -3794,23 +3928,24 @@
     13965,
     22384,
     871,
-    19107
+    12651
    ],
-   "boss": 1041.682,
-   "baseline": 1047.517,
-   "delta": -5.835
+   "boss": 1038.932,
+   "baseline": 1043.264,
+   "delta": -4.332
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Phase 1 Raid BiS",
-   "matched": 15,
+   "matched": 17,
    "slots": 17,
    "gear": [
     278488,
     279498,
     280903,
     18204,
-    278509,
+    278452,
     278977,
     278537,
     278308,
@@ -3824,14 +3959,15 @@
     278224,
     278666
    ],
-   "boss": 1201.995,
-   "baseline": 1160.697,
-   "delta": 41.298
+   "boss": 1197.137,
+   "baseline": 1200.504,
+   "delta": -3.367
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Pre Raid BiS",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     12640,
@@ -3850,15 +3986,16 @@
     13965,
     22384,
     871,
-    278666
+    12651
    ],
-   "boss": 1046.103,
-   "baseline": 1160.697,
-   "delta": -114.594
+   "boss": 1036.157,
+   "baseline": 1200.504,
+   "delta": -164.347
   }
  ],
  "26": [
   {
+   "exact": false,
    "label": "Pre",
    "name": "Balanced Pre-BIS",
    "matched": 15,
@@ -3882,14 +4019,15 @@
     19321,
     18323
    ],
-   "boss": 2284.968,
-   "baseline": 2347.635,
-   "delta": -62.667
+   "boss": 2276.983,
+   "baseline": 2337.986,
+   "delta": -61.003
   },
   {
+   "exact": true,
    "label": "Pre",
    "name": "Budget Pre-BIS",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     22411,
@@ -3910,11 +4048,12 @@
     18696,
     18323
    ],
-   "boss": 2088.05,
-   "baseline": 2347.635,
-   "delta": -259.585
+   "boss": 2086.068,
+   "baseline": 2337.986,
+   "delta": -251.918
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Balanced",
    "matched": 17,
@@ -3938,19 +4077,20 @@
     278216,
     278666
    ],
-   "boss": 2357.197,
-   "baseline": 2347.635,
-   "delta": 9.562
+   "boss": 2356.462,
+   "baseline": 2433.414,
+   "delta": -76.952
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Offensive",
-   "matched": 15,
+   "matched": 17,
    "slots": 17,
    "gear": [
     278488,
     279498,
-    287022,
+    278915,
     278412,
     280902,
     278549,
@@ -3964,16 +4104,17 @@
     18466,
     11684,
     278216,
-    18323
+    278666
    ],
-   "boss": 2433.1,
-   "baseline": 2347.635,
-   "delta": 85.465
+   "boss": 2533.339,
+   "baseline": 2433.414,
+   "delta": 99.925
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Defensive",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     280910,
@@ -3992,19 +4133,20 @@
     278208,
     280207,
     278216,
-    18323
+    278666
    ],
-   "boss": 2147.958,
-   "baseline": 2347.635,
-   "delta": -199.677
+   "boss": 2151.273,
+   "baseline": 2433.414,
+   "delta": -282.141
   },
   {
+   "exact": false,
    "label": "Raid",
    "name": "Balanced Pre-BIS",
    "matched": 15,
    "slots": 17,
    "gear": [
-    12640,
+    278488,
     22150,
     287022,
     272415,
@@ -4022,14 +4164,15 @@
     19321,
     18323
    ],
-   "boss": 2284.968,
-   "baseline": 2347.635,
-   "delta": -62.667
+   "boss": 2324.934,
+   "baseline": 2433.414,
+   "delta": -108.48
   },
   {
+   "exact": true,
    "label": "Raid",
    "name": "Budget Pre-BIS",
-   "matched": 16,
+   "matched": 17,
    "slots": 17,
    "gear": [
     22411,
@@ -4050,11 +4193,12 @@
     18696,
     18323
    ],
-   "boss": 2088.05,
-   "baseline": 2347.635,
-   "delta": -259.585
+   "boss": 2086.068,
+   "baseline": 2433.414,
+   "delta": -347.346
   },
   {
+   "exact": true,
    "label": "PvP",
    "name": "Balanced Pre-BIS",
    "matched": 17,
@@ -4078,9 +4222,9 @@
     19321,
     18323
    ],
-   "boss": 2264.137,
-   "baseline": 2347.635,
-   "delta": -83.498
+   "boss": 2262.475,
+   "baseline": 2433.414,
+   "delta": -170.939
   }
  ]
 }

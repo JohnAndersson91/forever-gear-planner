@@ -3,9 +3,7 @@ on:
   schedule:
     - cron: '17 6 * * *'
   workflow_dispatch:
-  push:
-    branches: [gear-audit]
-    paths: ['.github/workflows/guides.yml','*.cjs','*.txt']
+  workflow_call:
 permissions:
   contents: read
 concurrency:
@@ -24,6 +22,7 @@ jobs:
           persist-credentials: false
       - id: live
         run: |
+          node --test test-import.cjs test-parses.cjs
           node check.cjs
           node guides.cjs
           echo "data=$(gzip -cn guides.json | base64 -w0)" >> "$GITHUB_OUTPUT"
@@ -90,6 +89,7 @@ jobs:
           node combine.cjs guides
           npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.1 protobufjs@7.5.8
           node catalog.cjs
+          node --test test-import.cjs
           node verify-gear.cjs
           node run.cjs full
           cp version.json guide-version.json

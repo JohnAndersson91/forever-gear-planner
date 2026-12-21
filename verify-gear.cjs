@@ -7,6 +7,7 @@ let ids=new Set(),sets=0,exact=0,details=[]
 for(const [j,g] of guides.entries()){
  const official=g.sets.filter(([n])=>n!=='Pre-raid slot alternatives')
  assert(official.length)
+ for(const [id,k] of Object.entries(g.suffix||{}))assert(engine.guideSuffix[id]===k,'Suffix mismatch')
  const cases=report[j]||[]
  let matched=0
  for(const [name,gear] of official){

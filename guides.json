@@ -46,7 +46,8 @@
      272430
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-dps",
@@ -117,7 +118,8 @@
      220606
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/druid/restoration/bis-gear",
@@ -188,7 +190,8 @@
      272429
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/bis-gear",
@@ -197,18 +200,18 @@
     "Phase 1 BiS",
     [
      280898,
-     18404,
+     279498,
      280897,
      278962,
      280896,
-     278499,
+     278977,
      280893,
      278308,
      278436,
      280894,
      278433,
-     19325,
-     16022,
+     280212,
+     22321,
      13965,
      278669,
      0,
@@ -237,7 +240,8 @@
      19107
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/hunter/marksmanship/bis-gear",
@@ -308,7 +312,8 @@
      19107
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
@@ -401,7 +406,8 @@
      19107
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/mage/arcane/bis-gear",
@@ -472,7 +478,8 @@
      13938
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/mage/fire/bis-gear",
@@ -543,7 +550,10 @@
      13938
     ]
    ]
-  ]
+  ],
+  "suffix": {
+   "10248": 12757
+  }
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/mage/frost/bis-gear",
@@ -614,7 +624,8 @@
      13938
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/paladin/holy/bis-gear",
@@ -651,7 +662,7 @@
      280027,
      13969,
      18527,
-     272405,
+     14553,
      250600,
      0,
      16058,
@@ -663,7 +674,8 @@
      279248
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/paladin/protection/bis-gear",
@@ -778,7 +790,10 @@
      272435
     ]
    ]
-  ]
+  ],
+  "suffix": {
+   "10795": 13027
+  }
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/paladin/retribution/bis-gear",
@@ -893,7 +908,8 @@
      23203
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/priest/discipline/bis-gear",
@@ -964,7 +980,8 @@
      22254
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/priest/holy/bis-gear",
@@ -1013,7 +1030,8 @@
      22254
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/priest/shadow/bis-gear",
@@ -1084,7 +1102,12 @@
      13396
     ]
    ]
-  ]
+  ],
+  "suffix": {
+   "10247": 12761,
+   "10252": 12761,
+   "13409": 13062
+  }
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/rogue/assassination/bis-gear",
@@ -1133,7 +1156,8 @@
      18323
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear",
@@ -1182,7 +1206,8 @@
      18323
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/rogue/subtlety/bis-gear",
@@ -1231,7 +1256,8 @@
      18323
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/shaman/elemental/bis-gear",
@@ -1302,7 +1328,10 @@
      23199
     ]
    ]
-  ]
+  ],
+  "suffix": {
+   "10265": 12734
+  }
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/shaman/enhancement/bis-gear",
@@ -1373,7 +1402,8 @@
      272432
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/shaman/restoration/bis-gear",
@@ -1422,7 +1452,8 @@
      249398
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/warlock/affliction/bis-gear",
@@ -1515,7 +1546,10 @@
      13396
     ]
    ]
-  ]
+  ],
+  "suffix": {
+   "10247": 12761
+  }
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/warlock/demonology/bis-gear",
@@ -1652,7 +1686,8 @@
      13938
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/warlock/destruction/bis-gear",
@@ -1723,7 +1758,8 @@
      13938
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/warrior/arms/bis-gear",
@@ -1772,7 +1808,8 @@
      19107
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/warrior/fury/bis-gear",
@@ -1821,7 +1858,8 @@
      12651
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  },
  {
   "url": "https://www.wowhead.com/forever/guide/classes/warrior/protection/bis-gear",
@@ -1936,6 +1974,7 @@
      18323
     ]
    ]
-  ]
+  ],
+  "suffix": {}
  }
 ]

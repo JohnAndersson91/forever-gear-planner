@@ -17,8 +17,8 @@ async function get(url){
  assert(r.ok,url+' '+r.status);return Buffer.from(await r.arrayBuffer())
 }
 async function inspect(){
- const [gz,db,worker,html,git]=await Promise.all(['lib.wasm.gz','assets/database/db.json','sim_worker.js','hunter/dps/'].map(x=>get(src+x)).concat(get('https://api.github.com/repos/wowsims/forever/commits/master')))
- const snapshot={commit:JSON.parse(git).sha,'current.gz':sha(gz),'current.json':sha(db),'worker.txt':sha(worker),entry:html.toString().match(/spec_entry-[\w-]+\.entry\.js/)?.[0]}
+ const [gz,db,worker,html]=await Promise.all(['lib.wasm.gz','assets/database/db.json','sim_worker.js','hunter/dps/'].map(x=>get(src+x)))
+ const snapshot={commit:process.env.REVISION||old.commit,'current.gz':sha(gz),'current.json':sha(db),'worker.txt':sha(worker),entry:html.toString().match(/spec_entry-[\w-]+\.entry\.js/)?.[0]}
  assert.match(snapshot.commit,/^[a-f0-9]{40}$/);assert(snapshot.entry)
  return {snapshot,gz}
 }

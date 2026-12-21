@@ -20,7 +20,19 @@ async function main(){
  let wanted=new Set(require('./guides.json').flatMap(x=>x.sets.flatMap(s=>s[1])))
  const knownRaid=new Set([278946,278941,278395,278913,275983,266153,278945,278971,275982,278507,275984,278974,279503,278448,278461,278940,278408,278452,278915])
  const raids=new Set([2159,16871,16597])
- e.it={};e.meta={}
+ e.it={};e.meta={};e.guideSuffix={}
+ for(const g of require('./guides.json'))for(let [n,k] of Object.entries(g.suffix||{})){
+ assert(!e.guideSuffix[n]||e.guideSuffix[n]===k,'Conflicting guide suffix')
+ assert(db.items.find(x=>x.id===+n)?.randomSuffixOptions?.includes(k)&&db.randomSuffixes.some(x=>x.id===k),'Unknown suffix '+k)
+ e.guideSuffix[n]=k
+ }
+ const affixes=db.randomSuffixes.filter(x=>Object.values(e.guideSuffix).includes(x.id))
+ if(!html.includes('...numPB(2,engine.guideSuffix[id])')){
+ const eq='...numPB(1,id),...(ench[i]?numPB(3,ench[i]):[])'
+ assert(html.includes(eq))
+ html=html.replace(eq,'...numPB(1,id),...(source!=="char"&&engine.guideSuffix?.[id]?[...numPB(2,engine.guideSuffix[id])]:[]),...(ench[i]?numPB(3,ench[i]):[])')
+ }
+
  for(let x of db.items){
  const {id,name,icon,type,quality,classAllowlist,armorType,weaponType,handType,rangedWeaponType,unique,limitCategory}=x
  e.it[id]=enc({items:[x]});e.meta[id]=[weaponType||0,handType||0,type,classAllowlist||[],armorType||0,rangedWeaponType||0]
@@ -37,7 +49,7 @@ async function main(){
  if(!['World','Raid','PvP','Epic PvP','R14'].includes(category))continue
  let side=previous[id]?.side||vault[id]?.side||'Both'
  const item={name,icon,type,quality,classAllowlist,armorType,weaponType,handType,rangedWeaponType,unique,limitCategory,category,side,level:o.ilvl,s:o.stats||{},set:x.setName,wp,random:x.randomSuffixOptions?.length?true:undefined}
- items[id]=item;vault[id]=item
+ if(e.guideSuffix[id])item.name+=' '+affixes.find(x=>x.id===e.guideSuffix[id]).name;items[id]=item;vault[id]=item
  }
  for(let n of wanted)if(n)assert(items[n]&&e.it[n],'Unresolved guide item '+n)
  for(let n of Object.keys(previous))assert(items[n],'Item removed '+n)
@@ -48,7 +60,7 @@ async function main(){
  if(!seen.has(id)||e.labels[id]===x.name){e.en[id]=enc({enchants:[x]});e.labels[id]=x.name}
  seen.add(id)
  }
- e.db=enc({itemEffectRandPropPoints:db.itemEffectRandPropPoints,spellEffects:db.spellEffects})
+ e.db=enc({randomSuffixes:affixes,itemEffectRandPropPoints:db.itemEffectRandPropPoints,spellEffects:db.spellEffects})
  for(let env of Object.values(e.env)){
  if(!env.db)continue
  let con=dec(env.db).consumables.map(c=>db.consumables.find(x=>x.id===c.id)||c)
@@ -60,6 +72,6 @@ async function main(){
  fs.writeFileSync('planner.html',html)
  write('pool.json',items);write('phase.json',[...new Set(db.enchants.filter(x=>x.phase===1).map(x=>x.effectId))])
  fs.writeFileSync('upstream.json',JSON.stringify(snapshot,null,2)+'\n')
- console.log('Verified',wanted.size-1,'guide IDs in',Object.keys(items).length,'candidates',e.sha)
+ console.log('Verified',Array.from(wanted).filter(Boolean).length,'guide IDs in',Object.keys(items).length,'candidates',e.sha)
 }
 main().catch(e=>{console.error(e);process.exitCode=1})
