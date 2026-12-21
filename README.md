@@ -17,3 +17,12 @@ The collector checks every class, re-simulates activity presets and alternatives
 Database and worker changes block publication until the embedded mappings and protocol are reviewed. New talent and rotation definitions may require manual updates. If validation fails, the last published planner stays available. This workflow uses standard Ubuntu runners without stored Actions artifacts.
 
 Never commit character imports, tokens or local state. WoWSims credits and license are embedded in planner.html.
+## Wowhead gear checks
+
+[Compare Wowhead Forever gear](../../actions/workflows/guides.yml) checks 27 guides daily at 10:47 UTC. The schedule runs on GitHub. Updates to the decoded gear sets or planner version trigger nine class jobs. Manual runs force a comparison. The last published HTML stays available if checks fail.
+
+Each test uses the planner's existing level 63 winner for that gear pool as the starting point. The simulator tests both level 60 and level 63 with the same talents, rotation and compatible planner enchants. The planner retains the highest mean for each target and role. A small gain can be noise. The test compares gear choices, so it does not reproduce the guide author's DPS conditions.
+
+[Guide sources and item IDs](guides.json) cover Phase 1. [Comparison results](guide-report.json) list the actual items tested, matched slot counts, previous level 63 score and change. A partial match uses the planner's gear in slots the simulator cannot use or resolve. The Holy Paladin pre-raid alternative uses ranked slot recommendations. Hunter tests include an Eaglehorn variant. Rank-gated items are tested separately. Restoration Druid guides are tracked but the bundled simulator cannot evaluate their HPS.
+
+Daily [raid parse checks](../../actions/workflows/parses.yml) use public boss medians from [Forever Meta](https://forevermeta.gg/performance/). They run separately from simulations and exclude tanks.
