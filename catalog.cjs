@@ -53,13 +53,13 @@ async function main(){
  }
  for(let n of wanted)if(n)assert(items[n]&&e.it[n],'Unresolved guide item '+n)
  for(let n of Object.keys(previous))assert(items[n],'Item removed '+n)
- const seen=new Set()
- for(let x of db.enchants){
- let id=x.effectId
- if(!id)continue
- if(!seen.has(id)||e.labels[id]===x.name){e.en[id]=enc({enchants:[x]});e.labels[id]=x.name}
- seen.add(id)
+ const rules=require('./enchant-rules.cjs')
+ e.enchantRules=rules.catalog(db.enchants);e.en={};e.labels={}
+ for(let x of [...db.enchants].sort((a,b)=>a.phase-b.phase)){
+ const id=x.effectId;if(e.en[id])continue
+ e.en[id]=enc({enchants:[x]});e.labels[id]=x.name
  }
+ rules.audit(db,e,dec)
  e.db=enc({randomSuffixes:affixes,itemEffectRandPropPoints:db.itemEffectRandPropPoints,spellEffects:db.spellEffects})
  for(let env of Object.values(e.env)){
  if(!env.db)continue

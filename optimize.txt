@@ -17,6 +17,7 @@ async function measure(j,a,count){
  let chunk=trials.slice(k,k+55)
  let jobs=chunk.map(r=>{
  let o=simConfig('swap',false,{g:r.g,en:r.en,talent:r.t,aplr:r.rot},role)
+ if(o.ench.join()!==r.en.join()||o.ids.join()!==r.g.join())throw Error('Simulation inputs changed')
  if(o.noData)throw Error('Missing input '+signature(r))
  o.key+='|'+count+'|'+r.rot
  return o
@@ -136,9 +137,7 @@ async function solve(j){
  if([6,7,8].includes(j))opts.push({...x,rot:'Frostfire'})
  for(let i=0;i<17;i++){
  let options=legal(i,x.g[i])
- let rated=options.sort((a,b)=>rate({s:b.stats})-rate({s:a.stats})).filter(t=>rate({s:t.stats})>0).slice(0,3)
  for(let r of options){
- if(!rated.includes(r)&&!(i===16&&[664,8720].includes(r.id))&&!(i>=14&&[1900,2646,7662,2504,8211,8212,2505,7940].includes(r.id)))continue
  let en=x.en.slice();en[i]=r.id;opts.push({...x,en})
  }
  }
@@ -159,7 +158,7 @@ async function solve(j){
  let last=await measure(j,finalists,quick?3:300)
  let answer=pools(last,2)
  for(let t of answer){t.tests=tested;delete t.runs}
- return {rows:answer,report}
+ return {rows:answer,report,checks}
 }
 window.statusOpt=()=>[ticker,tested,notice15]
 window.solve=solve
