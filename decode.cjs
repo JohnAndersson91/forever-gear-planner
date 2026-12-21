@@ -1,19 +1,17 @@
-const pool=require('./pool.json')
+const pool=require('./pool.json'),aliases={22011:226885,22013:226887,22060:226886,22061:226881,22077:226911}
 const slots=[1,2,3,15,5,9,10,6,7,8,11,12,13,14,16,17,18]
-function decode(code){
- const bits=Array.from(Buffer.from(code,'base64url'),b=>b.toString(2).padStart(8,'0')).join('')
- let g=Array(17).fill(0)
- for(let i=54;i<bits.length-11;i+=6){
- let k=slots.indexOf(parseInt(bits.slice(i,i+6),2))
- if(k<0)continue
- let t=i+6,len=1,base=0
- while(bits[t++]==='1'&&len<5)base+=32**len++
- if(t+len*5>bits.length)continue
- let id=base+parseInt(bits.slice(t,t+len*5),2)
- let type=k<10?k+1:k<12?11:k<14?12:k===16?14:13
- if(pool[id]?.type===type)g[k]=id
+function decode(c){
+let b=[...c].map(x=>'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'.indexOf(x))
+for(let i=10;i<b.length;i++){
+ if(![14,15,16,17,18,19].includes(b[i]))continue
+ let extra=0,t=i+1,a=Array(17).fill(0),last=-1
+ function read(){let v=b[t++],n=0,z=0;while(v&(32>>n)&&n<5){z+=32**(n+1);n++}v&=31>>n;while(n--)v=v*64+b[t++];return v+z}
+ for(let k=0;k<b[i];k++){
+ if(b[t]===33)t++; let f=b[t++],s=b[t++];if((f&31)>1||s<=last||(!slots.includes(s)&&![0,4,19,24].includes(s)))break
+ if(!slots.includes(s))extra++;last=s;let id=read();if(slots.includes(s))a[slots.indexOf(s)]=id;if(f&32)read();if(f&1)read()
  }
- return g
+ if(t>=b.length-1&&t<=b.length&&a.filter(Boolean).length===b[i]-extra)return a.map(n=>aliases[n]||n)
+}
 }
 module.exports=decode
 module.exports.extract=function(j,sets,rows){
@@ -22,6 +20,7 @@ module.exports.extract=function(j,sets,rows){
   let g=Array(17).fill(0)
   for(let [rank,id] of rows){let x=pool[id];if(!x||x.category!=='World'||! /^(BiS|Great|Good)/i.test(rank))continue
    let i=x.type<=10?x.type-1:x.type===11?(g[10]?11:10):x.type===12?(g[12]?13:12):x.type===14?16:[5,7].includes(x.weaponType)?15:14
+   if(i===15&&pool[g[14]]?.handType===4)continue
    if(!g[i]&&!g.includes(id))g[i]=id
   }
   out.push(['Pre-raid slot alternatives',g])

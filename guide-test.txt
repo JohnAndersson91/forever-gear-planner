@@ -1,5 +1,5 @@
- const current=records.filter(x=>x.j===j)
- const cases=[],baselines=[]
+ const current=records.filter(x=>x.j===j&&valid(x.g)).map(x=>({...row(x.g,x.en,x.t,x.rot),res:x.res}))
+ const cases=[],baselines=[...current]
  for(let tier=0;tier<=2;tier++){
  const max=[0,1,3][tier],label=['Pre','Raid','PvP'][tier]
  const bases=top(current.filter(x=>tags.indexOf(x.tag)<=max))
@@ -28,20 +28,17 @@
  const add=(a,variant)=>{
  if(!valid(a))return
  const r=row(a,target.en,target.t,target.rot)
- cases.push({r,label,name:variant,matched:a.filter((n,i)=>n&&n===ids[i]).length,slots:a.filter(Boolean).length})
+ cases.push({r,exact:ids.join()===a.join()&&!a.some(n=>items[n]?.random),label,name:variant,matched:a.filter((n,i)=>n&&n===ids[i]).length,slots:a.filter(Boolean).length})
  }
  add(g,name)
  if(hunter&&g[16]!==13023)add(g.slice(0,16).concat(13023),name+' + Eaglehorn')
  }
  }
  if(!cases.length)throw Error('No valid Wowhead combinations '+j)
- const trial=await measure(j,[...cases.map(c=>c.r),...baselines],300)
+ const trial=await measure(j,[...cases.map(c=>c.r),...baselines],quick?2:300)
  const lookup=new Map(trial.map(x=>[signature(x),x]))
- const report=cases.map(({r,label,name,matched,slots})=>{
+ const report=cases.map(({r,label,name,matched,slots,exact})=>{
  const result=lookup.get(signature(r))
  const base=baselines.filter(x=>tags.indexOf(x.tag)<={Pre:0,Raid:1,PvP:3}[label]).map(x=>lookup.get(signature(x))).sort((a,b)=>b.res[1]-a.res[1])[0]
- return {label,name,matched,slots,gear:r.g,boss:result.res[1],baseline:base.res[1],delta:+(result.res[1]-base.res[1]).toFixed(3)}
+ return {exact,label,name,matched,slots,gear:r.g,boss:result.res[1],baseline:base.res[1],delta:+(result.res[1]-base.res[1]).toFixed(3)}
  })
- const rows=pools([...current,...trial],2)
- for(let r of rows){delete r.runs;r.tests=Math.max(...current.map(x=>x.tests))+trial.length}
- return {rows,report}

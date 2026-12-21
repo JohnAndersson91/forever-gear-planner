@@ -1,11 +1,6 @@
-name: Check WoWSims Forever
+name: Legacy WoWSims check
 on:
-  schedule:
-    - cron: '17 6 * * *'
   workflow_dispatch:
-  push:
-    branches: [validation]
-    paths: ['opt.cjs','optimize.txt','.github/workflows/refresh.yml']
 permissions:
   contents: read
 concurrency:
@@ -13,6 +8,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   check:
+    if: false
     runs-on: ubuntu-latest
     outputs:
       refresh: ${{ steps.live.outputs.refresh }}

@@ -1,11 +1,11 @@
-name: Compare Wowhead Forever gear
+name: Verify Forever gear and simulations
 on:
   schedule:
-    - cron: '47 10 * * *'
+    - cron: '17 6 * * *'
   workflow_dispatch:
   push:
-    branches: [guide-publish]
-    paths: ['.github/workflows/guides.yml','guides.cjs','guide-test.txt','decode.cjs']
+    branches: [gear-audit]
+    paths: ['.github/workflows/guides.yml','*.cjs','*.txt']
 permissions:
   contents: read
 concurrency:
@@ -17,12 +17,14 @@ jobs:
     outputs:
       refresh: ${{ steps.live.outputs.refresh }}
       data: ${{ steps.live.outputs.data }}
+      rev: ${{ steps.live.outputs.rev }}
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - id: live
         run: |
+          node check.cjs
           node guides.cjs
           echo "data=$(gzip -cn guides.json | base64 -w0)" >> "$GITHUB_OUTPUT"
           if ! git diff --quiet -- guides.json || ! cmp -s version.json guide-version.json || [[ "$GITHUB_EVENT_NAME" != schedule ]]; then
@@ -51,12 +53,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.1
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.1 protobufjs@7.5.8
       - id: test
         env:
+          REVISION: ${{ needs.check.outputs.rev }}
           GUIDES: ${{ needs.check.outputs.data }}
         run: |
           echo "$GUIDES" | base64 -d | gzip -d > guides.json
+          node catalog.cjs
           node opt.cjs guides ${{ matrix.group }}
   verify:
     needs: [check, optimize]
@@ -70,6 +74,7 @@ jobs:
           persist-credentials: false
       - name: Validate results
         env:
+          REVISION: ${{ needs.check.outputs.rev }}
           GUIDES: ${{ needs.check.outputs.data }}
           PART0: ${{ needs.optimize.outputs.class0 }}
           PART1: ${{ needs.optimize.outputs.class1 }}
@@ -83,17 +88,20 @@ jobs:
         run: |
           echo "$GUIDES" | base64 -d | gzip -d > guides.json
           node combine.cjs guides
-          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.1
-          node run.cjs guides
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.55.1 protobufjs@7.5.8
+          node catalog.cjs
+          node verify-gear.cjs
+          node run.cjs full
           cp version.json guide-version.json
       - name: Publish verified update
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- guide-version.json guide-report.json guides.json ranked.json planner.html version.json upstream.json
+          git add -- pool.json phase.json guide-version.json guide-report.json guides.json ranked.json planner.html version.json upstream.json
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Keep verified Wowhead and planner winners"
           gh auth setup-git
           git push origin HEAD:"$GITHUB_REF_NAME"
+

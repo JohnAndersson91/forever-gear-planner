@@ -1,6 +1,6 @@
 const fs=require('fs'),{chromium}=require('playwright-core'),z=require('zlib'),crypto=require('crypto')
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex')
-const compare=process.argv[2]==='guides',report={}
+const compare=true,report={}
 const quick=process.argv[2]==='quick',group=+process.argv[3]
 async function main(){
  let h=fs.readFileSync('planner.html','utf8'),s=h.split('const engine=')[1].split('\n')[0],e=JSON.parse(s)
@@ -13,10 +13,10 @@ async function main(){
  }
  e.cache={}
  h=h.replace(s,()=>JSON.stringify(e))
- const refs=quick||compare?[]:await require('./references.cjs')(group,process.env.REVISION||old.commit);let code=fs.readFileSync('optimize.txt','utf8').replace('SEED_ROWS',()=>JSON.stringify(require('./seeds.json').concat(refs))).replace('ITEM_ROWS',()=>JSON.stringify(require('./pool.json'))).replace('PHASE_IDS',JSON.stringify(require('./phase.json'))).replace('QUICK',String(quick))
+ const refs=quick?[]:await require('./references.cjs')(group,process.env.REVISION||old.commit);let code=fs.readFileSync('optimize.txt','utf8').replace('SEED_ROWS',()=>JSON.stringify(require('./seeds.json').concat(refs))).replace('ITEM_ROWS',()=>JSON.stringify(require('./pool.json'))).replace('PHASE_IDS',JSON.stringify(require('./phase.json'))).replace('QUICK',String(quick))
  if(compare){
  const data=require('./guides.json').map(x=>x.sets)
- code=code.slice(0,code.indexOf(' let start=')).replace('const seeds=',()=> 'const guideSets='+JSON.stringify(data)+';const seeds=')+fs.readFileSync('guide-test.txt','utf8')+'\n}\n'+code.slice(code.indexOf('window.statusOpt='))
+ code=code.replace('const seeds=',()=> 'const guideSets='+JSON.stringify(data)+';const seeds=').replace(' let start=',()=>fs.readFileSync('guide-test.txt','utf8')+'\n let start=')
  }
  h=h.slice(0,h.lastIndexOf('render()'))+code+h.slice(h.lastIndexOf('render()')+8)
  h=h.replace('[8,100,16,...byteVar(747)]','[8,...byteVar(window.trials),16,...byteVar(747)]').replace('if(!role)rotationFor(cfg,ids);else cfg.apl=engine.pr[idx][3]',"if(!role)rotationFor(cfg,ids);else cfg.apl=engine.pr[idx][3];if(override?.aplr)cfg.apl=engine.rot[override.aplr]||engine.pr[+override.aplr][3]").replace('Math.min(2,pending15.size)','Math.min(4,pending15.size)')
