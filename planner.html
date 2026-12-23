@@ -1238,7 +1238,7 @@ function supplyPanel(c){
  return '<details class="runes" id="hunterSupplies" '+(supplyOpen?'open':'')+'><summary>Ammo &amp; quiver · '+esc(c.supply.ammo.name)+' · '+esc(c.supply.quiver.name)+'</summary><div style="display:flex;gap:12px;flex-wrap:wrap;padding:10px 0">'+['ammo','quiver'].map(k=>{
  const list=engine.supplies[k]
  let option=x=>'<option value="'+x.id+'" '+(saved[k]===x.id?'selected':'')+'>'+esc(x.name)+'</option>'
- return '<label style="flex:1;min-width:215px">'+(k==='ammo'?'Ammunition':'Quiver')+'<select style="width:100%" data-supply="'+k+'"><option value="auto">Auto · '+esc(k==='quiver'?'Best boss DPS':list[0].name)+'</option>'+list.map(option).join('')+option({id:0,name:'None'})+'</select></label>'
+ return '<label style="flex:1;min-width:215px">'+(k==='ammo'?'Ammunition':'Quiver')+'<select style="width:100%" data-supply="'+k+'"><option value="auto">Auto · '+esc(k==='quiver'?'Best boss DPS':list[0].name)+'</option>'+(k==='ammo'?['arrows','bullets'].map(g=>'<optgroup label="'+(g==='arrows'?'Arrows':'Bullets')+'">'+list.filter(x=>x.group===g).map(option).join('')+'</optgroup>').join(''):list.map(option).join(''))+option({id:0,name:'None'})+'</select></label>'
  }).join('')+'</div><small>Change vs selected setup · One slot at a time · Auto uses highest ammo DPS and best simulated boss DPS for quivers.</small><div data-scores style="overflow:auto;max-height:340px"></div></details>'
 }
 function bindSupply(c){
@@ -1253,7 +1253,7 @@ function bindSupply(c){
  function start(){
  if(!box.isConnected)return
  supplyOpen=box.open
- if(!box.open||c.noData){supplyRun=null;return}
+ if(!box.open||c.noData){supplyRun=null;if(c.noData)box.querySelector('[data-scores]').textContent='Complete the gear set to simulate.';return}
  if(supplyRun?.box===box)return
  const rows=supplyTests(c)
  supplyRun={box,c,rows}
@@ -1274,9 +1274,9 @@ function paintSupply(){
  }
  if(!supplyRun?.box.isConnected)return
  const {box,c,rows}=supplyRun,b=results15.get(c.key)
- const line=(name,v,w)=>'<div style="display:grid;grid-template-columns:minmax(155px,1fr) 80px 80px;gap:5px;padding:5px;border-bottom:1px solid #ffffff12"><span>'+name+'</span><span>'+v+'</span><span>'+w+'</span></div>'
+ const line=(name,v,w)=>'<div style="display:grid;font-variant-numeric:tabular-nums;grid-template-columns:minmax(155px,1fr) 80px 80px;gap:5px;padding:5px;border-bottom:1px solid #ffffff12"><span>'+name+'</span><span>'+v+'</span><span>'+w+'</span></div>'
  box.querySelector('[data-scores]').innerHTML=['ammo','quiver'].map(k=>line('<b>'+(k==='ammo'?'Ammo':'Quiver')+'</b>','Δ Lv 60','Δ Boss 63')+rows.filter(r=>r.k===k).map(({x,test})=>{
- const r=results15.get(test.key),delta=i=>test.key===c.key?'Selected':b&&r?value15(r[i]-b[i]):errors15.has(test.key)?'Failed':'…'
+ const r=results15.get(test.key),delta=i=>test.key===c.key?'Selected':b&&r?value15(Math.abs(r[i]-b[i])<0.05?0:r[i]-b[i]):errors15.has(test.key)||errors15.has(c.key)?'Failed':paused?'Paused':'…'
  return line(esc(x.name)+(x.id?' <small>'+x.value+(k==='ammo'?' DPS':'%')+'</small>':''),delta(0),delta(1))
  }).join('')).join('')
 }
@@ -1997,7 +1997,7 @@ async function pump15(){
  try{
  if(await send(wasmBytes)!=='ready')throw Error('Simulator unavailable')
  while(!paused&&pending15.size){
- let urgent=bowJob?.keys.find(x=>pending15.has(x))||typeof bench==='object'&&bench&&tabHUD==='PvP & raids'&&[bench.a.key,bench.c.key].find(x=>pending15.has(x));let key=urgent||[...pending15.keys()].pop(),c=pending15.get(key)
+ let urgent=(autoQuiver?.box.isConnected&&autoQuiver.missing.find(t=>pending15.has(t.key))?.key)||(supplyRun?.box.isConnected&&supplyRun.rows.find(r=>pending15.has(r.test.key))?.test.key)||bowJob?.keys.find(x=>pending15.has(x))||typeof bench==='object'&&bench&&tabHUD==='PvP & raids'&&[bench.a.key,bench.c.key].find(x=>pending15.has(x));let key=urgent||[...pending15.keys()].pop(),c=pending15.get(key)
  pending15.delete(key)
  if(results15.has(key))continue
  try{
