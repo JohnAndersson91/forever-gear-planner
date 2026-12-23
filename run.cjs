@@ -49,7 +49,7 @@ async function run(){
  const errors=[]
  p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
  await p.context().setOffline(true)
- const open=async name=>p.goto(require('node:url').pathToFileURL(require('node:path').resolve(name)).href)
+ const open=async name=>p.goto(require('node:url').pathToFileURL(require('node:path').resolve(name)).href,{waitUntil:'domcontentloaded',timeout:90000})
  await open('test.html')
  for(let n=0;;n++){
  assert(!errors.length&&n<1800,'Incomplete simulation')
@@ -128,3 +128,4 @@ async function run(){
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})
+

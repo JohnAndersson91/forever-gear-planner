@@ -1223,11 +1223,11 @@ function supplyPlayer(base,{ammo,quiver}){
  }
  return player
 }
-let supplyOpen=false,supplyRun
+let supplyOpen=false,supplyRun,autoQuiver
 function supplyTests(c){
  let rows=[]
  for(let k of ['ammo','quiver'])for(let x of [...engine.supplies[k],{id:0,name:'None',group:'none',value:0}]){
- const test=x.id===c.supply[k].id?c:simConfig(currentMode(),false,null,false,{[k]:x.id})
+ const test=x.id===c.supply[k].id?c:simConfig(currentMode(),false,null,false,{ammo:c.supply.ammo.id,quiver:c.supply.quiver.id,[k]:x.id})
  rows.push({k,x,test})
  }
  return rows
@@ -1238,12 +1238,18 @@ function supplyPanel(c){
  return '<details class="runes" id="hunterSupplies" '+(supplyOpen?'open':'')+'><summary>Ammo &amp; quiver · '+esc(c.supply.ammo.name)+' · '+esc(c.supply.quiver.name)+'</summary><div style="display:flex;gap:12px;flex-wrap:wrap;padding:10px 0">'+['ammo','quiver'].map(k=>{
  const list=engine.supplies[k]
  let option=x=>'<option value="'+x.id+'" '+(saved[k]===x.id?'selected':'')+'>'+esc(x.name)+'</option>'
- return '<label style="flex:1;min-width:215px">'+(k==='ammo'?'Ammunition':'Quiver')+'<select style="width:100%" data-supply="'+k+'"><option value="auto">Auto · '+esc(list[0].name)+'</option>'+list.map(option).join('')+option({id:0,name:'None'})+'</select></label>'
- }).join('')+'</div><small>Change vs selected setup · One slot at a time · Auto uses the highest ammo DPS and haste.</small><div data-scores style="overflow:auto;max-height:340px"></div></details>'
+ return '<label style="flex:1;min-width:215px">'+(k==='ammo'?'Ammunition':'Quiver')+'<select style="width:100%" data-supply="'+k+'"><option value="auto">Auto · '+esc(k==='quiver'?'Best boss DPS':list[0].name)+'</option>'+list.map(option).join('')+option({id:0,name:'None'})+'</select></label>'
+ }).join('')+'</div><small>Change vs selected setup · One slot at a time · Auto uses highest ammo DPS and best simulated boss DPS for quivers.</small><div data-scores style="overflow:auto;max-height:340px"></div></details>'
 }
 function bindSupply(c){
  const box=spBox.querySelector('#hunterSupplies')
+ autoQuiver=null
  if(!box){supplyRun=null;return}
+ if(!c.noData&&entry.supplies?.[runeKey(currentMode(),c.idx)]?.quiver==null){
+ const options=engine.supplies.quiver.map(q=>simConfig(currentMode(),false,null,false,{quiver:q.id}))
+ const missing=options.filter(t=>!engine.cache[t.key]&&!results15.has(t.key))
+ if(missing.length){autoQuiver={box,missing,c};enqueue15(missing)}
+ }
  function start(){
  if(!box.isConnected)return
  supplyOpen=box.open
@@ -1262,6 +1268,10 @@ function bindSupply(c){
  if(box.open)start()
 }
 function paintSupply(){
+ if(autoQuiver?.box.isConnected&&autoQuiver.missing.every(t=>results15.has(t.key))){
+ const before=autoQuiver.c;autoQuiver=null
+ if(simConfig().key!==before.key){queueMicrotask(render);return}
+ }
  if(!supplyRun?.box.isConnected)return
  const {box,c,rows}=supplyRun,b=results15.get(c.key)
  const line=(name,v,w)=>'<div style="display:grid;grid-template-columns:minmax(155px,1fr) 80px 80px;gap:5px;padding:5px;border-bottom:1px solid #ffffff12"><span>'+name+'</span><span>'+v+'</span><span>'+w+'</span></div>'
@@ -1310,10 +1320,21 @@ function simConfig(which=currentMode(),stock=false,override=null,role=false,supp
  let race=ws?e.race:currentChar()?({'Night Elf':5,Human:4,Orc:6,Tauren:7,Dwarf:2,Gnome:3,Troll:8,Undead:9}[currentChar().race]||e.race):ws?e.race:kind==='Druid'?5:kind==='Shaman'?2:4
  let [rb,party,ind,deb]=(solo?['','','','']:context==='Dungeon'?e.party:e.raid).map(b64in)
  let base=splitMsg(b64in(solo?e.solo:e.pl)).filter(x=>x.id!==1).flatMap(x=>x.raw)
+ const baseKey=[role?'role15':'v13',context,+con,race,idx,code,cfg.rot+(preference().length?'@'+preference().length:''),ids.join(','),ench.join(',')].join('|')
  const supply=[3,4,5].includes(idx)?supplyChoice(idx,override?currentMode():which,stock,supplyChange):null
- if(supply)base=supplyPlayer(base,supply)
+ if(supply){
+ const locked=entry.supplies?.[runeKey(override?currentMode():which,idx)]?.quiver
+ if(!stock&&!supplyChange&&locked==null){
+ const choices=engine.supplies.quiver.map(q=>{
+ const k=baseKey+'|s'+supply.ammo.id+','+q.id
+ return [q,(engine.cache[k]||results15.get(k))?.[1]]
+ })
+ if(choices.every(r=>Number.isFinite(r[1])))supply.quiver=choices.sort((a,b)=>b[1]-a[1])[0][0]
+ }
+ base=supplyPlayer(base,supply)
+ }
  const player=[...numPB(1,race),...base,...pb(3,eq),...pb(4,con?b64in(e.con):[]),...pb(8,ind),...pb(39,Array.from(new TextEncoder().encode(code))),...pb(44,b64in(apl))]
- const key=[role?'role15':'v13',context,+con,race,idx,code,cfg.rot+(preference().length?'@'+preference().length:''),ids.join(','),ench.join(',')].join('|')+(supply?'|s'+supply.ammo.id+','+supply.quiver.id:'')
+ const key=baseKey+(supply?'|s'+supply.ammo.id+','+supply.quiver.id:'')
  let database=[...b64in(engine.db),...(con?b64in(e.db):[])]
  for(let id of new Set(ids.filter(Boolean))){if(!engine.it[id])noData=true;else database.push(...b64in(engine.it[id]))}
  for(let id of new Set(ench.filter(Boolean)))if(engine.en[id])database.push(...b64in(engine.en[id]))
@@ -2522,7 +2543,7 @@ function drawDesk(){
  if(openRank===t.j){
  let ref=getSpec()===t.j?displayPlan?.ids:null
  let count=t.tests||records.filter(x=>x.j===t.j&&(x.tag==='Pre'||allItems&&(elite||x.tag==='Raid'))).length
- details='<section class="inside">'+count+' screening and verification tests · '+esc(rankedRotation(t))+' · '+(['Unknown','Blood Elf','Dwarf','Gnome','Human','Night Elf','Orc','Tauren','Troll','Undead','High Order Skyborne','Windshaper Skyborne'][b.race])+' · '+(t.tag==='R14'?'Rank 14':t.tag==='Pre'?'Pre-raid':t.tag)+' · '+(allItems?'+'+delta.toFixed(1)+'% vs pre-raid · ':'')+(division==='TPS'?t.res[lv+2].toFixed(1)+' damage taken/s · ':'')+(ref?t.g.filter((n,k)=>n&&n===ref[k]).length+'/'+t.g.filter(Boolean).length+' slots match':'')+auditPanel(t.j)+'<details><summary>Talents · '+b.t+'</summary>'+skillView(b)+'</details>'+nearRank(t)+kitView(t.g,t.en,ref)+'</section>'
+ details='<section class="inside">'+(t.quiver?esc(engine.supplies.ammo.find(x=>x.id===t.ammo).name)+' · '+esc(engine.supplies.quiver.find(x=>x.id===t.quiver).name)+'<br>':'')+count+' screening and verification tests · '+esc(rankedRotation(t))+' · '+(['Unknown','Blood Elf','Dwarf','Gnome','Human','Night Elf','Orc','Tauren','Troll','Undead','High Order Skyborne','Windshaper Skyborne'][b.race])+' · '+(t.tag==='R14'?'Rank 14':t.tag==='Pre'?'Pre-raid':t.tag)+' · '+(allItems?'+'+delta.toFixed(1)+'% vs pre-raid · ':'')+(division==='TPS'?t.res[lv+2].toFixed(1)+' damage taken/s · ':'')+(ref?t.g.filter((n,k)=>n&&n===ref[k]).length+'/'+t.g.filter(Boolean).length+' slots match':'')+auditPanel(t.j)+'<details><summary>Talents · '+b.t+'</summary>'+skillView(b)+'</details>'+nearRank(t)+kitView(t.g,t.en,ref)+'</section>'
  }
  return '<button class="standing" style="--tone:'+clrs[classNames.indexOf(b.cls)]+';--pct:'+pct+'%" data-hud="rank'+t.j+'" aria-expanded="'+(openRank===t.j)+'"><span>'+(i?i+1:'♛')+'</span><strong class="grade'+tier+'">'+tier+'</strong><div>'+b.cls+' <small>'+esc(b.spec)+'</small></div><i></i><b>'+v.toFixed(1)+' '+division+'</b><span>'+(openRank===t.j?'−':'+')+'</span></button>'+details
  }).join('')+(division==='HPS'?'<p>Restoration Druid · Healing simulation unavailable</p>':'')

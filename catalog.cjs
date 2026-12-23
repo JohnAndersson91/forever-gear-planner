@@ -45,6 +45,7 @@ async function main(){
  if(x.phase!==1||(x.reqLvl||0)>60||type<1||type>14)continue
  let category=previous[id]?.category||vault[id]?.category||'World'
  if(knownRaid.has(id)||x.sources?.some(s=>raids.has(s.drop?.zoneId)))category='Raid'
+ if(id===272403&&x.sources?.some(s=>s.soldBy?.npcId===227853))category='World' // Valiant's Waistguard is also sold for Undermine Reals
  if(x.sources?.some(s=>s.pvp))category=quality===4?'Epic PvP':'PvP'
  if(/^Premier (Grand Marshal|High Warlord)/.test(name))category='R14'
  if(!previous[id]&&!wanted.has(id)&&x.sources?.some(s=>s.drop&&db.zones.some(z=>z.id===s.drop.zoneId&&z.instanceType===2&&!raids.has(z.id))))continue

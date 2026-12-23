@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   workflow_call:
   push:
-    branches: [enchant-review]
+    branches: [hunter-review]
     paths: ['.github/workflows/guides.yml','*.cjs','*.txt']
 permissions:
   contents: read
@@ -94,6 +94,7 @@ jobs:
           node catalog.cjs
           node --test test-import.cjs
           node --test test-enchants.cjs
+          node quivers.cjs
           node winner-guard.cjs
           node verify-gear.cjs
           node run.cjs full

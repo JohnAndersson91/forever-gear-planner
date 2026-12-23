@@ -1,5 +1,5 @@
 {
-entry.chars={};entry.buildSettings={};entry.runes={};entry.bestRunes={}
+entry.supplies={};entry.chars={};entry.buildSettings={};entry.runes={};entry.bestRunes={}
 let jobs=[],refs=[]
 for(const row of records){
  kind=entry.kind=book[row.j].c;entry.spec[kind]=row.j
