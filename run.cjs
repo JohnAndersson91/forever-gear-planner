@@ -35,7 +35,7 @@ async function run(){
  const ranked=require('./ranked.json')
  assert.equal(ranked.sha,sha(sim),'Engine mismatch')
  rows.splice(0,rows.length,...ranked.rows)
- release.id=sha(JSON.stringify([snapshot,rows,'v3'])).slice(0,20)
+ release.id=sha(JSON.stringify([snapshot,rows,engine.supplies,'v4'])).slice(0,20)
  release.note='Verified gear, enchants, talents and rotations. Ranked finalists tested 300 times per target.'
  }
  engine.wasm=gz.toString('base64');engine.sha=sha(sim);engine.releaseId=release.id;engine.cache={}
@@ -59,6 +59,21 @@ async function run(){
  await p.waitForTimeout(3000)
  }
  let results=await p.evaluate(()=>window.scores())
+ const ammoChecks=new Map()
+ for(const [name,key,r] of results){
+ const [,m,k,id]=name.match(/^(.+) (ammo|quiver) (\d+)$/)||[]
+ if(!k)continue
+ const j=key.split('|')[4],label=j+'/'+m
+ if(!ammoChecks.has(label))ammoChecks.set(label,new Map())
+ ammoChecks.get(label).set(+id||k,r.slice(0,2))
+ }
+ for(const [label,map] of ammoChecks){
+ assert.equal(map.size,engine.supplies.ammo.length+engine.supplies.quiver.length+2,label)
+ for(const x of engine.supplies.ammo)for(const y of engine.supplies.ammo)if(x.value===y.value)assert.deepEqual(map.get(x.id),map.get(y.id),label+' '+x.name)
+ for(const k of ['ammo','quiver'])assert.notDeepEqual(map.get(k),map.get(engine.supplies[k][0].id),label+' '+k)
+ }
+ if(full)for(let j of [3,4,5])for(let m of ['Pre-raid','Dungeon','Solo','Top','PvP'])assert(ammoChecks.has(j+'/'+m),'Missing ammo test '+j+m)
+ console.log('Verified Hunter loadouts',ammoChecks.size)
  const specs=new Set(),modes=new Set()
  for(let [name,key,r] of results){
  assert(r.length===4&&r.every(Number.isFinite)&&r[0]>0&&r[1]>0,'Bad result '+key)
@@ -77,6 +92,18 @@ async function run(){
  assert.equal(await p.locator('[data-pref=gear]').inputValue(),'Pre-raid')
  assert.equal(await p.locator('[data-pref=baseline]').inputValue(),'Dungeon')
  assert.equal(await p.locator('[data-pref=tal]').inputValue(),'dungeon')
+ await p.locator('#hunterSupplies summary').click()
+ const ammo=p.locator('[data-supply=ammo]'),quiver=p.locator('[data-supply=quiver]')
+ assert.equal(await ammo.locator('option').count(),engine.supplies.ammo.length+2)
+ await ammo.selectOption('15997')
+ await quiver.selectOption('8217')
+ await p.locator('[data-pref=gear]').selectOption('Dungeon')
+ assert.equal(await ammo.inputValue(),'auto')
+ await p.locator('[data-pref=gear]').selectOption('Pre-raid')
+ assert.equal(await ammo.inputValue(),'15997')
+ assert.equal(await quiver.inputValue(),'8217')
+ await ammo.selectOption('auto')
+ await quiver.selectOption('auto')
  await p.locator('[data-pref=gear]').selectOption('PvP')
  assert.equal(await p.locator('[data-pref=context]').inputValue(),'WoWSims')
  await p.locator('[data-activity-test]').click()

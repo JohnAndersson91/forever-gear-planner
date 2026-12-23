@@ -39,6 +39,7 @@ let c=simConfig(currentMode(),true),g=c.ids
 const winner=selectRecord(j,m)
 if(winner&&(winner.g.join()!==c.ids.join()||winner.en.join()!==c.ench.join()))throw Error('Displayed enchants differ from verified build '+j+' '+m)
 put(c,m)
+if(c.supply)for(const {k,x,test} of supplyTests(c))put(test,m+" "+k+" "+x.id)
 if(!full)break
 if(['PvP','Solo','Dungeon','Farming','Sustain','Starter'].includes(m)){
  Object.assign(pref,{choice:'auto',context:m==='Dungeon'?'Dungeon':'Solo',con:false,length:m==='PvP'?15:m==='Dungeon'?45:0})

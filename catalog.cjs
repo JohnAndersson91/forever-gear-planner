@@ -13,9 +13,12 @@ async function main(){
  if(process.env.EXPECT)assert.equal(sha(JSON.stringify(snapshot)),process.env.EXPECT,'Changed during run')
  const root=new pb.Root
  for(let x of ['common','spell','db'])pb.parse(local?read('../'+x+'.proto'):(await download('https://raw.githubusercontent.com/wowsims/forever/'+rev+'/proto/'+x+'.proto')).toString(),root)
+ const ammoSource=async path=>local?read('../'+path.split('/').pop()):(await download('https://raw.githubusercontent.com/wowsims/forever/'+rev+'/'+path)).toString()
+ const supplies=require('./ammo.cjs')(await ammoSource('sim/hunter/ammo_auto_gen.go'),await ammoSource('proto/hunter.proto'))
  const T=root.lookupType('proto.SimDatabase')
  const enc=x=>T.encode(T.fromObject(x)).finish().toString('base64'),dec=x=>T.decode(Buffer.from(x,'base64'))
  let html=read('planner.html'),raw=html.split('const engine=')[1].split('\n')[0].trim(),e=JSON.parse(raw),db=JSON.parse(dbBytes)
+ e.supplies=supplies
  let previous=require('./pool.json'),items={},vault=JSON.parse(html.split(',vault=')[1].split(',records=')[0]),weaponData={}
  let wanted=new Set(require('./guides.json').flatMap(x=>x.sets.flatMap(s=>s[1])))
  const knownRaid=new Set([278946,278941,278395,278913,275983,266153,278945,278971,275982,278507,275984,278974,279503,278448,278461,278940,278408,278452,278915])
